@@ -124,6 +124,24 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .sline .ab{font-family:var(--display);font-weight:700;letter-spacing:.04em;padding-left:6px;line-height:1.1}
 .sline .who{font-weight:600}
 .sline .num{color:var(--muted)}
+.pstats-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{font:inherit;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em;padding:6px 14px;border:0;background:var(--surface);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px 24px}
+.pgrid section{min-width:0}
+.pgrid h3{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tscroll{overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.ptable th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ptable td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ptable th:first-child,.ptable td:first-child{text-align:left;padding-left:0}
+.ptable td:first-child{font-weight:600}
+.ptable tr:last-child td{border-bottom:0}
+.pempty{font-size:13px;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
 @media (max-width:520px){.score{font-size:32px}.tname small{display:none}.chip{width:34px;height:34px;font-size:14px}.board{padding:10px 12px;gap:8px}.mid .dd{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.wpbar i{transition:none}.livebar .dot{animation:none!important}}
@@ -222,6 +240,16 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 
     </div>
   </div>
+  <section class="card" aria-label="Player stats">
+    <div class="pstats-head">
+      <h2>Player stats <small id="pstatsAsOf"></small></h2>
+      <div class="tabs" role="tablist" aria-label="Team">
+        <button type="button" role="tab" id="ptabA" aria-selected="true"></button>
+        <button type="button" role="tab" id="ptabH" aria-selected="false"></button>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
   <p class="foot">Plays, scores and win chances come from ESPN’s public play-by-play feed. Live games are fetched every 20 seconds; the saved games were captured Dec 4, 2026. Ball paths are drawn from each play's description (direction, depth and yards gained), not from player tracking data. The field is always drawn with the home team driving left to right.</p>
 </div>
 
@@ -486,6 +514,7 @@ function renderFeed(){
 function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
   renderGameStats();
+  renderPlayerStats();
 }
 // ---------- game stats (from plays already shown, so replays never spoil) ----------
 function statName(s){return s.replace(/^\s*(\([^)]*\)\s*)+/,'').replace(/\S+ reported in as eligible\.?\s*/gi,'').trim()}
@@ -544,6 +573,93 @@ function computeStats(upto){
   return {T:T2,lead:{pass:{a:lead('a','py'),h:lead('h','py')},rush:{a:lead('a','ry'),h:lead('h','ry')},rec:{a:lead('a','recy'),h:lead('h','recy')}}};
 }
 
+// ---------- every player's stats (same rule: only plays already shown) ----------
+const NM="([A-Z][\\w'.-]*(?: [A-Z][a-z][\\w'-]*)?)";
+function computePlayers(upto){
+  const P={};
+  const pl=(team,name)=>{name=name.trim().replace(/\.$/,'');const k=team+'|'+name;return P[k]||(P[k]={team,name,comp:0,att:0,py:0,ptd:0,int:0,sk:0,car:0,ry:0,rtd:0,rlng:null,tgt:0,rec:0,recy:0,rectd:0,reclng:null,tkl:0,sack:0,dint:0,ff:0,fgm:0,fga:0,fglng:0,xpm:0,xpa:0,punts:0,puy:0,pulng:0,ret:0,rety:0,retlng:null,rettd:0})};
+  const lng=(a,v)=>a==null||v>a?v:a;
+  const rx=(s,re)=>{const m=s.match(re);return m?m[1]:null};
+  for(let i=0;i<upto;i++){
+    const p=G.plays[i],k=cat(p),t=p.st,x=statName(p.x);
+    if(!T2ok(t))continue;
+    if(/no play/i.test(x))continue;
+    const d=other(t), td=/TOUCHDOWN/.test(x)&&!/NULLIFIED/.test(x);
+    const yds=()=>{const m=x.match(/for (-?\d+) yards?/);return m?+m[1]:(/no gain/.test(x)?0:p.g)};
+    // tacklers: "(A; B)" right after the yardage; on kicks and after turnovers they belong to the team that started with the ball
+    const tk=x.match(/(?:for (?:-?\d+ yards?|no gain)|ob at [A-Z]+ \d+ for -?\d+ yards?) \(([^)]+)\)/);
+    const tkTeam=(k==='kickoff'||k==='punt'||p.to)?t:d;
+    if(k==='kickoff'||k==='punt'){
+      if(k==='punt'){const n=x.match(/^(.+?) punts (\d+) yards/);if(n){const r=pl(t,n[1]);r.punts++;r.puy+=+n[2];r.pulng=Math.max(r.pulng,+n[2])}}
+      const rr=x.match(new RegExp('\\. '+NM+' (?:to|pushed ob|ran ob|for)[^.]*?(?:for (-?\\d+) yards?|no gain)'));
+      if(rr&&!/touchback|fair catch/i.test(x)){const r=pl(d,rr[1]);const v=rr[2]!=null?+rr[2]:0;r.ret++;r.rety+=v;r.retlng=lng(r.retlng,v);if(td)r.rettd++}
+      if(tk&&!/touchback|fair catch/i.test(x))tk[1].split(/[;,]/).forEach(n=>pl(tkTeam,n).tkl++);
+      continue;
+    }
+    if(k==='fg'){const f=x.match(/^(.+?) (\d+) yard field goal is (GOOD|No Good)/i);if(f){const r=pl(t,f[1]);r.fga++;if(/good/i.test(f[3])&&!/no good/i.test(f[3])){r.fgm++;r.fglng=Math.max(r.fglng,+f[2])}}continue}
+    const xp=x.match(/ ([A-Z][\w'.-]*) extra point is (GOOD|No Good)/i);
+    if(xp){const r=pl(p.to?d:t,xp[1]);r.xpa++;if(!/no good/i.test(xp[2]))r.xpm++}
+    const ff=rx(x,/FUMBLES \(([^)]+)\)/);if(ff)pl(d,ff).ff++;
+    let kk=k;
+    if(p.ty==='Penalty'){kk=/ pass |sacked|scrambles/.test(x)?'pass':/ (left|right|up the middle) /.test(x)?'run':null;if(!kk||p.dn===0)continue}
+    else if(!(k==='run'||k==='pass')||p.dn===0)continue;
+    if(kk==='pass'){
+      if(/sacked/.test(x)){const q=rx(x,/^(.+?) sacked/);if(q)pl(t,q).sk++;
+        const by=rx(x,/sacked at [A-Z]+ -?\d+ for -?\d+ yards? \(([^)]+)\)/)||rx(x,/sacked [^(]*\(([^)]+)\)/);
+        if(by){const ns=by.split(/[;,]/);ns.forEach(n=>pl(d,n).sack+=1/ns.length)}
+        continue}
+      if(/scrambles/.test(x)){const q=rx(x,/^(.+?) scrambles/);if(q){const r=pl(t,q),v=yds();r.car++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
+        if(tk)tk[1].split(/[;,]/).forEach(n=>pl(d,n).tkl++);continue}
+      const qb=rx(x,/^(.+?) pass /);const q=qb?pl(t,qb):null;
+      const tg=rx(x,new RegExp(' (?:to|intended for) '+NM));
+      if(q)q.att++;
+      if(tg)pl(t,tg).tgt++;
+      if(/intercepted/i.test(x)){if(q)q.int++;const by=rx(x,new RegExp('INTERCEPTED by '+NM));if(by)pl(d,by).dint++;
+        if(tk)tk[1].split(/[;,]/).forEach(n=>pl(tkTeam,n).tkl++);continue}
+      if(/incomplete|spiked/i.test(x))continue;
+      const v=yds();if(q){q.comp++;q.py+=v;if(td)q.ptd++}
+      if(tg){const r=pl(t,tg);r.rec++;r.recy+=v;r.reclng=lng(r.reclng,v);if(td)r.rectd++}
+    } else {
+      const rn=rx(x,/^(.+?) (?:left|right|up the middle|to |kneels|for |rushed|FUMBLES)/);
+      if(rn){const r=pl(t,rn),v=yds();r.car++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
+    }
+    if(tk)tk[1].split(/[;,]/).forEach(n=>pl(tkTeam,n).tkl++);
+  }
+  return Object.values(P);
+}
+function T2ok(t){return t==='a'||t==='h'}
+
+let pTeam='a';
+function setPTeam(t){pTeam=t;renderPlayerStats()}
+function renderPlayerStats(){
+  const upto=Math.min(S.i,G.plays.length), all=computePlayers(upto).filter(r=>r.team===pTeam);
+  const last=G.plays[upto-1];
+  $('pstatsAsOf').textContent=last?`Through ${QN(last.q)} ${last.c}`:'Before kickoff';
+  [['ptabA','a'],['ptabH','h']].forEach(([id,t])=>{const b=$(id);b.innerHTML='';const sw=document.createElement('i');sw.style.background=T(t).color;b.append(sw,T(t).abbr);b.setAttribute('aria-selected',String(pTeam===t))});
+  const avg=(y,n)=>n?(y/n).toFixed(1):'0.0', n1=v=>Number.isInteger(v)?v:v.toFixed(1), L=v=>v==null?'—':v;
+  const cats=[
+    ['Passing',r=>r.att,(a,b)=>b.py-a.py,['C/ATT','YDS','AVG','TD','INT','SK'],r=>[`${r.comp}/${r.att}`,r.py,avg(r.py,r.att),r.ptd,r.int,r.sk]],
+    ['Rushing',r=>r.car,(a,b)=>b.ry-a.ry,['CAR','YDS','AVG','TD','LONG'],r=>[r.car,r.ry,avg(r.ry,r.car),r.rtd,L(r.rlng)]],
+    ['Receiving',r=>r.rec||r.tgt,(a,b)=>b.recy-a.recy||b.rec-a.rec,['REC','TGT','YDS','AVG','TD','LONG'],r=>[r.rec,r.tgt,r.recy,avg(r.recy,r.rec),r.rectd,L(r.reclng)]],
+    ['Defense',r=>r.tkl||r.sack||r.dint||r.ff,(a,b)=>b.tkl-a.tkl||b.sack-a.sack,['TKL','SACK','INT','FF'],r=>[r.tkl,n1(r.sack),r.dint,r.ff]],
+    ['Kicking',r=>r.fga||r.xpa,(a,b)=>b.fgm-a.fgm,['FG','LONG','XP','PTS'],r=>[`${r.fgm}/${r.fga}`,r.fgm?r.fglng:'—',`${r.xpm}/${r.xpa}`,r.fgm*3+r.xpm]],
+    ['Punting',r=>r.punts,(a,b)=>b.punts-a.punts,['PUNTS','YDS','AVG','LONG'],r=>[r.punts,r.puy,avg(r.puy,r.punts),r.pulng]],
+    ['Kick and punt returns',r=>r.ret,(a,b)=>b.rety-a.rety,['RET','YDS','AVG','LONG','TD'],r=>[r.ret,r.rety,avg(r.rety,r.ret),L(r.retlng),r.rettd]]
+  ];
+  const grid=$('pgrid');grid.innerHTML='';
+  cats.forEach(([title,has,sort,cols,vals])=>{
+    const rows=all.filter(has).sort(sort);
+    const sec=document.createElement('section');const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);
+    if(!rows.length){const e=document.createElement('div');e.className='pempty';e.textContent='None yet.';sec.appendChild(e);grid.appendChild(sec);return}
+    const wrap=document.createElement('div');wrap.className='tscroll';
+    const tb=document.createElement('table');tb.className='ptable';
+    const thead=document.createElement('tr');['Player',...cols].forEach(c=>{const th=document.createElement('th');th.scope='col';th.textContent=c;thead.appendChild(th)});
+    const th=document.createElement('thead');th.appendChild(thead);tb.appendChild(th);
+    const body=document.createElement('tbody');
+    rows.forEach(r=>{const tr=document.createElement('tr');[r.name,...vals(r)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+    tb.appendChild(body);wrap.appendChild(tb);sec.appendChild(wrap);grid.appendChild(sec);
+  });
+}
 function renderGameStats(){
   const upto=Math.min(S.i,G.plays.length), st=computeStats(upto), A=st.T.a, H=st.T.h;
   const last=G.plays[upto-1];
@@ -999,6 +1115,7 @@ gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemot
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
+$('ptabA').onclick=()=>setPTeam('a');$('ptabH').onclick=()=>setPTeam('h');
 $('liveBtn').onclick=()=>{const t=$('liveBtn').textContent,v=gp.value;
   if(t==='Follow live games'||t==='Go live'){autoMode=true;goLive();return}
   if(v.startsWith('r:')&&t!=='Refresh list')loadRemote(v.slice(2));else goLive(shownWeek&&shownWeek!==curWeek?shownWeek:undefined)};

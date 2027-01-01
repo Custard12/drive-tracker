@@ -20,6 +20,8 @@ A live NFL game page that follows real play-by-play as it happens.
 - **Opponent threats:** your opponent's plays show in the FF Zone (Opponent tab), their big plays pop up, and FF Zone mode also jumps to their red-zone trips. It can be turned off in the Fantasy card.
 - **Alerts:** an optional sound for your starters' touchdowns and turnovers, and notifications while the page is open in the background.
 - **Full names:** player stats and leaders use full names ("Joe Burrow", not "J.Burrow").
+- **League tab:** standings as a playoff picture (seeds 1–7, then the hunt) or by division, with clinch markers and ESPN FPI odds to make the playoffs, win the division and win the Super Bowl.
+- **Team pages:** tap a team in the standings, or a team badge on the scoreboard, for its record, playoff odds, projected record, full schedule with results (tap a game to open it) and season stats with league ranks.
 - **Call the play:** before each snap, guess run, pass, punt or field goal, and keep score of how many you get right.
 
 Live data comes from ESPN's public play-by-play feed, read straight from the browser every 20 seconds. The page follows the current NFL week, and earlier weeks can be picked from the Week menu. A few recent finished games are saved in the page so it still works with no connection.

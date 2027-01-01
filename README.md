@@ -12,6 +12,8 @@ A live NFL game page that follows real play-by-play as it happens.
 - **FF Zone:** once Sleeper is connected, a feed of every play your fantasy players are in, from every game this week, newest first, with what they did and about how many points it was worth under your league's scoring. Filter to big plays, and tap one to open it.
 - **FF Zone mode:** press Start FF Zone and the page jumps between games to follow your players, like RedZone: a red-zone trip by a team with your starters comes first, then a play one of your starters just made elsewhere (replayed on the field), then drives with your starters. It waits 30 seconds between switches unless a red-zone trip comes up, remembers the setting, and turns off when you pick a game yourself.
 - **Fantasy pop-ups:** when one of your players is in a play, a card pops up with the play and its points. You can turn it off in the Fantasy card.
+- **Drive summaries:** the play by play is grouped into drives (for example "BAL · Touchdown · 6 plays, 74 yards, 2:55"). Finished drives fold up; tap one to see its plays. The drive in progress is counted only from plays already shown.
+- **Mobile layout:** Settings → Layout: Auto (mobile on phones), Desktop or Mobile. The mobile layout has a sticky scoreboard, a bottom tab bar (Game, Plays, Fantasy, Stats) and the game controls behind a Settings button.
 - **Call the play:** before each snap, guess run, pass, punt or field goal, and keep score of how many you get right.
 
 Live data comes from ESPN's public play-by-play feed, read straight from the browser every 20 seconds. The page follows the current NFL week, and earlier weeks can be picked from the Week menu. A few recent finished games are saved in the page so it still works with no connection.

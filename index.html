@@ -151,6 +151,19 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .fan details summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
 .fan .row{display:flex;gap:8px;flex-wrap:wrap}
 .feed li.fan-row button{box-shadow:inset 3px 0 0 var(--accent)}
+.feed li.drive{display:grid;gap:2px}
+.feed li.drive>button.dhead{grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--bg);padding:7px 8px;border-radius:6px}
+.feed li.drive>button.dhead:hover{background:color-mix(in srgb,var(--line) 60%,var(--bg))}
+.dhead .chev{width:10px;color:var(--muted);transition:transform .15s}
+.dhead[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.dhead .ab{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;padding-left:6px;border-left:4px solid}
+.dhead .sum{font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dhead .res{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--surface);color:var(--muted);white-space:nowrap}
+.dhead .res.good{background:var(--good);color:#fff}
+.dhead .res.bad{background:var(--bad);color:#fff}
+.dhead .res.now{background:#D93A2B;color:#fff}
+.feed .dplays{list-style:none;margin:0 0 4px 12px;padding:0 0 0 6px;border-left:2px solid var(--line);display:grid;gap:2px}
+@media (prefers-reduced-motion:reduce){.dhead .chev{transition:none}}
 .tagm.fan{background:var(--accent);color:var(--accent-ink)}
 .toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px;width:min(340px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:tin .25s ease-out}
@@ -253,18 +266,67 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .ptable tr:last-child td{border-bottom:0}
 .pempty{font-size:13px;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
+/* ---- mobile layout (a setting: Auto uses it on narrow screens) ---- */
+.setbtn,.tabbar{display:none}
+html[data-layout="mobile"] .wrap{max-width:560px;gap:12px;padding-top:10px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-layout="mobile"] .top{flex-wrap:nowrap;align-items:center;gap:10px}
+html[data-layout="mobile"] .brand{font-size:21px;order:-1;flex:1}
+html[data-layout="mobile"] .brand small{display:none}
+html[data-layout="mobile"] .setbtn{display:inline-flex;align-items:center;gap:6px}
+html[data-layout="mobile"] .controls{display:none}
+html[data-layout="mobile"][data-controls="open"] .top{flex-wrap:wrap}
+html[data-layout="mobile"][data-controls="open"] .controls{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+html[data-layout="mobile"][data-controls="open"] .controls select{width:100%}
+html[data-layout="mobile"] .main{grid-template-columns:minmax(0,1fr)}
+html[data-layout="mobile"] .board{position:sticky;top:0;z-index:30;padding:8px 10px;gap:8px;box-shadow:0 6px 14px rgba(0,0,0,.10);border-radius:0 0 10px 10px;margin-top:-4px}
+html[data-layout="mobile"] .tname{display:none}
+html[data-layout="mobile"] .chip{width:34px;height:34px;font-size:14px}
+html[data-layout="mobile"] .score{font-size:32px}
+html[data-layout="mobile"] .mid{font-size:13px}
+html[data-layout="mobile"] .mid .dd{font-size:15px}
+html[data-layout="mobile"] .livebar{font-size:12px;padding:8px 12px}
+html[data-layout="mobile"] .feed{max-height:none}
+html[data-layout="mobile"] .card{padding:12px}
+html[data-layout="mobile"] .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:45;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.tabbar button{font:inherit;font-size:11px;font-weight:600;background:none;border:0;color:var(--muted);padding:7px 0 6px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer;position:relative}
+.tabbar button[aria-selected="true"]{color:var(--accent)}
+.tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.tabbar svg{width:22px;height:22px}
+.tabbar .dotb{position:absolute;top:7px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#D93A2B}
+html[data-layout="mobile"] .toasts{bottom:calc(66px + env(safe-area-inset-bottom,0px));right:max(8px,calc((100vw - 560px)/2 + 8px));width:min(360px,calc(100vw - 16px))}
+html[data-layout="mobile"][data-pane="game"] [data-pane]:not([data-pane="game"]),
+html[data-layout="mobile"][data-pane="plays"] [data-pane]:not([data-pane="plays"]),
+html[data-layout="mobile"][data-pane="fan"] [data-pane]:not([data-pane="fan"]),
+html[data-layout="mobile"][data-pane="stats"] [data-pane]:not([data-pane="stats"]){display:none!important}
+html[data-layout="mobile"] .foot{display:none}
+html[data-layout="mobile"] .brand{font-size:19px}
+html[data-layout="mobile"] .setbtn{padding:6px 11px;font-size:12px}
+html[data-layout="mobile"] .sc{min-width:98px;padding:4px 8px;gap:0 10px}
+html[data-layout="mobile"] .sc .t,html[data-layout="mobile"] .sc .n{font-size:14px}
+html[data-layout="mobile"] .sc .st{font-size:10px}
+html[data-layout="mobile"] .livebar{padding:6px 10px}
+html[data-layout="mobile"] .board{padding:6px 10px;gap:6px}
+html[data-layout="mobile"] .score{font-size:28px}
+html[data-layout="mobile"] .chip{width:30px;height:30px;font-size:13px}
+html[data-layout="mobile"] .wplab{font-size:11px}
+html[data-layout="mobile"] .legend{font-size:11px;gap:4px 10px}
+html[data-layout="mobile"] [aria-label="Win chance"]{order:2}
+html[data-layout="mobile"] .card h2{font-size:18px}
 @media (max-width:520px){.score{font-size:32px}.tname small{display:none}.chip{width:34px;height:34px;font-size:14px}.board{padding:10px 12px;gap:8px}.mid .dd{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.wpbar i{transition:none}.livebar .dot{animation:none!important}}
 .livebar[data-state="zone"]{border-color:#D93A2B}
 </style>
 
+<script>try{var lp=localStorage.getItem('dt.layout')||'auto';document.documentElement.dataset.layout=(lp==='mobile'||(lp==='auto'&&matchMedia('(max-width:720px)').matches))?'mobile':'desktop';document.documentElement.dataset.pane=sessionStorage.getItem('dt.tab')||'game'}catch(e){}</script>
 <div class="wrap">
   <div class="top">
+    <button class="btn setbtn" id="setBtn" type="button" aria-expanded="false" aria-controls="controls">Settings</button>
     <div class="brand">Drive Tracker<small>Live NFL play-by-play for the current week, plus saved recent games</small></div>
-    <div class="controls">
+    <div class="controls" id="controls">
       <label for="weekPick" id="weekWrap" hidden>Week<select id="weekPick"></select></label>
       <label for="gamePick">Game<select id="gamePick"><optgroup id="ogLive" label="This week · live feed" hidden></optgroup><optgroup id="ogSaved" label="Saved · recent games"></optgroup></select></label>
       <label for="joinPick">Join at<select id="joinPick"></select></label>
+      <label for="layoutPick">Layout<select id="layoutPick"><option value="auto">Auto</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></label>
       <label for="pacePick">Time to call<select id="pacePick"><option value="10000">10 sec</option><option value="6000" selected>6 sec</option><option value="3000">3 sec</option></select></label>
     </div>
   </div>
@@ -297,9 +359,9 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
     </div>
   </section>
 
-  <section class="card ffzone" id="ffzone" aria-label="FF Zone" hidden>
+  <section class="card ffzone" id="ffzone" aria-label="FF Zone" data-pane="fan" hidden>
     <div class="zhead"><h2>FF Zone <small id="zSub"></small></h2><div class="zscore" id="zScore"></div></div>
-    <div class="zmode"><button class="btn" id="zModeBtn" type="button" aria-pressed="false">Start FF Zone</button><span class="note" id="zModeNote">Jumps between games to follow your players, like RedZone: red-zone trips first, then big moments and drives with your starters.</span></div>
+    <div class="zmode"><button class="btn" id="zModeBtn" type="button" aria-pressed="false">Start FF Zone</button><span class="note" id="zModeNote">Jumps between games to follow your starters, like RedZone.</span></div>
     <div class="zhead"><div class="zchips" id="zChips" aria-label="Live games with your players"></div>
       <div class="tabs" role="tablist" aria-label="Which plays"><button type="button" role="tab" id="zAll" aria-selected="true">All plays</button><button type="button" role="tab" id="zBig" aria-selected="false">Big plays</button></div></div>
     <ol class="zfeed" id="zFeed" aria-live="off"></ol>
@@ -309,7 +371,7 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 
   <div class="main">
     <div class="col">
-      <section class="card fieldcard" aria-label="Animated field">
+      <section class="card fieldcard" aria-label="Animated field" data-pane="game">
         <div class="fieldwrap"><svg id="field" viewBox="0 0 1200 533" role="img" aria-label="Football field showing the current play"></svg></div>
         <div class="legend">
           <span><i class="sw"></i>Ball carrier</span>
@@ -321,27 +383,27 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
         <p class="caption" id="caption" aria-live="polite"></p>
       </section>
 
-      <section class="card" aria-label="Win chance">
+      <section class="card" aria-label="Win chance" data-pane="plays">
         <h2>Win chance <small id="wcSub"></small></h2>
         <div class="wcwrap"><svg id="wc" role="img" aria-label="Win chance over the game"></svg><div class="wctip" id="wcTip" hidden></div></div>
         <div class="note" id="wcNote"></div>
       </section>
 
-      <section class="card">
+      <section class="card" data-pane="plays">
         <h2>Play by play <small>Tap a play to replay it</small></h2>
         <ul class="feed" id="feed"></ul>
       </section>
     </div>
 
     <div class="col">
-      <section class="card cmu" aria-label="Catch me up">
+      <section class="card cmu" aria-label="Catch me up" data-pane="game">
         <h2><span id="cmuTitle">Catch me up</span><small id="cmuSub"></small></h2>
         <ul id="cmuList"></ul>
         <div class="status" id="cmuStatus"></div>
         <div class="row"><button class="btn" id="awayBtn" type="button">Step away for 8 plays</button></div>
       </section>
 
-      <section class="card" aria-label="Call the play">
+      <section class="card" aria-label="Call the play" data-pane="game">
         <h2>Call the play <small>+10 per correct call, +5 on a streak of 3 or more</small></h2>
         <div class="situ" id="situ"></div>
         <div class="timer"><i id="timerBar"></i></div>
@@ -359,12 +421,12 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
         </div>
       </section>
 
-      <section class="card fan" aria-label="Fantasy">
+      <section class="card fan" aria-label="Fantasy" data-pane="fan">
         <h2>Fantasy <small id="fanSub">Sleeper</small></h2>
         <div id="fanBody"></div>
       </section>
 
-      <section class="card" aria-label="Game stats">
+      <section class="card" aria-label="Game stats" data-pane="stats">
         <h2>Stats <small id="statsAsOf"></small></h2>
         <div class="shead"><span id="shA"></span><span></span><span id="shH"></span></div>
         <div class="srows" id="statsTeams"></div>
@@ -374,7 +436,7 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 
     </div>
   </div>
-  <section class="card" aria-label="Player stats">
+  <section class="card" aria-label="Player stats" data-pane="stats">
     <div class="pstats-head">
       <h2>Player stats <small id="pstatsAsOf"></small></h2>
       <div class="tabs" role="tablist" aria-label="Team">
@@ -384,6 +446,12 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
     </div>
     <div class="pgrid" id="pgrid"></div>
   </section>
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-t="game" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14M7 5v14M17 5v14"/></svg>Game</button>
+    <button type="button" role="tab" data-t="plays" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Plays</button>
+    <button type="button" role="tab" data-t="fan" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Fantasy<span class="dotb" hidden></span></button>
+    <button type="button" role="tab" data-t="stats" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</button>
+  </nav>
   <div class="toasts" id="toasts" aria-live="polite" aria-label="Fantasy updates"></div>
   <p class="foot">Plays, scores and win chances come from ESPN’s public play-by-play feed. Live games are fetched every 20 seconds; the saved games were captured Dec 4, 2026. Ball paths are drawn from each play's description (direction, depth and yards gained), not from player tracking data. The field is always drawn with the home team driving left to right.</p>
 </div>
@@ -683,6 +751,21 @@ function renderWinChart(){
   const home=last.w;$('wcSub').textContent=home===50?'Even':(home>50?`${G.home.abbr} ${home}%`:`${G.away.abbr} ${100-home}%`);
   svg.setAttribute('aria-label',`Win chance over the game so far. Now ${G.home.abbr} ${home}%, ${G.away.abbr} ${100-home}%.`);
 }
+// ---------- layout setting + mobile tabs ----------
+const mqNarrow=window.matchMedia('(max-width:720px)');
+function layoutPref(){try{return localStorage.getItem('dt.layout')||'auto'}catch(e){return 'auto'}}
+function isMobile(){return document.documentElement.dataset.layout==='mobile'}
+function applyLayout(){
+  const p=layoutPref(), m=p==='mobile'||(p==='auto'&&mqNarrow.matches);
+  document.documentElement.dataset.layout=m?'mobile':'desktop';
+  if(!document.documentElement.dataset.pane){let t='game';try{t=sessionStorage.getItem('dt.tab')||'game'}catch(e){}document.documentElement.dataset.pane=t}
+  syncTabs();
+  const lp=$('layoutPick');if(lp)lp.value=p;
+  if(G)setTimeout(renderWinChart,0);
+}
+function syncTabs(){const t=document.documentElement.dataset.pane;document.querySelectorAll('#tabbar button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',String(on));if(on&&t==='fan')b.querySelector('.dotb').hidden=true})}
+function setTab(t){document.documentElement.dataset.pane=t;try{sessionStorage.setItem('dt.tab',t)}catch(e){}syncTabs();if(isMobile())window.scrollTo({top:0});if(t==='plays'&&G)setTimeout(renderWinChart,0)}
+function showFieldPane(){if(isMobile()&&document.documentElement.dataset.pane!=='game')setTab('game')}
 let wcResize;window.addEventListener('resize',()=>{clearTimeout(wcResize);wcResize=setTimeout(()=>{if(G)renderWinChart()},150)});
 function feedItem(i){
   const p=G.plays[i];
@@ -701,12 +784,48 @@ function feedItem(i){
   b.onclick=()=>replayPlay(i);
   li.appendChild(b);return li;
 }
-function replayPlay(i){const p=G.plays[i];if(!p||S.phase==='animating')return;animate(p,null);$('caption').innerHTML='';const s=document.createElement('b');s.textContent='REPLAY · ';$('caption').append(s,shortText(p.x))}
+function replayPlay(i){const p=G.plays[i];if(!p||S.phase==='animating')return;showFieldPane();animate(p,null);$('caption').innerHTML='';const s=document.createElement('b');s.textContent='REPLAY · ';$('caption').append(s,shortText(p.x))}
 function addTag(b,t,extra){const s=document.createElement('span');s.className='tagm'+(extra?' '+extra:'');s.textContent=t;b.querySelector('.txt').appendChild(s)}
+// Play by play grouped into drives, newest first. Finished drives fold up; the drive in progress stays open.
+// A drive's result and ESPN summary are shown only once a later drive has started, so nothing is given away.
+const driveOpen={};
+function clockStr(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function driveResult(r){const t=(r||'').trim();if(!t)return null;
+  const good=/touchdown|^td$|field goal|^fg$/i.test(t)&&!/missed|blocked/i.test(t), bad=/interception|int|fumble|downs|safety|blocked|missed/i.test(t);
+  return {t:t.replace(/^TD$/,'Touchdown').replace(/^FG$/,'Field goal'),cls:good?'good':bad?'bad':''}}
 function renderFeed(){
   const f=$('feed');f.innerHTML='';
-  for(let i=S.i-1;i>=0&&i>=S.i-60;i--)f.appendChild(feedItem(i));
-  if(!f.children.length)f.innerHTML='<li class="empty">Plays will show up here.</li>';
+  const upto=Math.min(S.i,G.plays.length);
+  if(!upto){f.innerHTML='<li class="empty">Plays will show up here.</li>';return}
+  const groups=[];
+  for(let i=upto-1;i>=0&&groups.length<16;i--){const dr=G.plays[i].dr;let g=groups[groups.length-1];if(!g||g.dr!==dr){g={dr,idx:[]};groups.push(g)}g.idx.push(i)}
+  const newest=groups[0].dr, over=!G.live&&upto>=G.plays.length;
+  groups.forEach(g=>{
+    const d=G.drives[g.dr]||{}, first=G.plays[g.idx[g.idx.length-1]], last=G.plays[g.idx[0]];
+    const side=d.t||first.o, team=T(side), done=g.dr!==newest||over||!!(last.sc||last.to||cat(last)==='punt');
+    const li=document.createElement('li');li.className='drive';
+    const key=G.id+'|'+g.dr, open=driveOpen[key]??(g.dr===newest);
+    const hb=document.createElement('button');hb.type='button';hb.className='dhead';hb.setAttribute('aria-expanded',String(open));
+    const chev=document.createElement('span');chev.className='chev';chev.textContent='\u25b8';chev.setAttribute('aria-hidden','true');
+    const ab=document.createElement('span');ab.className='ab';ab.textContent=team.abbr;ab.style.borderColor=team.color;
+    const snaps=g.idx.filter(i=>{const p=G.plays[i];return p.dn>0&&p.sy!=null&&(isSnap(p)||p.ty==='Penalty')&&!/no play/i.test(p.x)}).length;
+    const st=g.idx.map(i=>G.plays[i]).reverse().find(p=>p.sy!=null&&p.dn>0&&p.st===side);
+    const lastSpot=[...g.idx].map(i=>G.plays[i]).find(p=>p.ey!=null&&p.et===side);
+    const yds=st&&lastSpot?st.sy-lastSpot.ey:0;
+    const secs=secsOf(last)-secsOf(first);
+    const sum=document.createElement('span');sum.className='sum';
+    const res=document.createElement('span');res.className='res';
+    let label;
+    if(done){const r=driveResult(d.r);res.textContent=r?r.t:'Drive';if(r&&r.cls)res.classList.add(r.cls);
+      sum.textContent=d.d||`${snaps} play${snaps===1?'':'s'}, ${yds} yards, ${clockStr(secs)}`;label=`${team.abbr} drive, ${res.textContent}, ${sum.textContent}`}
+    else{const now=G.live&&upto>=G.plays.length;res.textContent=now?'Live':'In progress';if(now)res.classList.add('now');
+      sum.textContent=`${snaps} play${snaps===1?'':'s'}, ${yds} yards, ${clockStr(secs)} so far`;label=`${team.abbr} drive in progress, ${sum.textContent}`}
+    hb.append(chev,ab,sum,res);hb.setAttribute('aria-label',label+(open?'. Collapse':'. Show plays'));
+    const ul=document.createElement('ul');ul.className='dplays';ul.hidden=!open;
+    g.idx.forEach(i=>ul.appendChild(feedItem(i)));
+    hb.onclick=()=>{const o=ul.hidden;ul.hidden=!o;driveOpen[key]=o;hb.setAttribute('aria-expanded',String(o));hb.setAttribute('aria-label',label+(o?'. Collapse':'. Show plays'))};
+    li.append(hb,ul);f.appendChild(li);
+  });
 }
 function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
@@ -1126,6 +1245,7 @@ function showGame(g,joinIdx){
 function start(ji){
   clearFlow();
   S=fresh(ji);S.missed=new Set();
+  $('caption').textContent=ji>0&&G.plays[ji-1]?'Last play: '+shortText(G.plays[ji-1].x):'';
   drawField();
   if(ji===0)setCMU('Catch me up','You are here from kickoff',['Nothing to catch up on yet. Enjoy the game.']);
   else setCMU('Catch me up',G.remote&&G.live&&ji===G.plays.length?'Everything so far':'Before you joined',summarize(0,ji));
@@ -1408,6 +1528,7 @@ function fanToast(i){
   if(FAN&&FAN.me)renderZone();
 }
 function fanPopup(u,p,where,onOpen,gameTot){
+  if(isMobile()&&document.documentElement.dataset.pane!=='fan'){const d=document.querySelector('#tabbar [data-t="fan"] .dotb');if(d)d.hidden=false}
   if(!fanToastsOn())return;
   const box=$('toasts');{
     const t=fanEl('div','toast');t.setAttribute('role','status');
@@ -1462,8 +1583,8 @@ function zoneEvents(){
   return ev;
 }
 function openZoneEvent(e){
-  if(e.cur){replayPlay(e.i);$('field').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
-  if(zoneMode)setZoneMode(false);autoMode=false;gp.value='r:'+e.gid;loadRemote(e.gid);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  if(e.cur){replayPlay(e.i);if(isMobile())return;$('field').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+  if(zoneMode)setZoneMode(false);autoMode=false;gp.value='r:'+e.gid;loadRemote(e.gid);showFieldPane();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 }
 function renderZone(fromRefresh){
   const box=$('ffzone');if(!box)return;
@@ -1550,7 +1671,7 @@ function zoneRestore(){if(zoneMode||!direct||!FAN||!FAN.me)return;let pref=null;
 function setZoneMode(on){
   zoneMode=on;try{localStorage.setItem('dt.zoneMode',on?'on':'off')}catch(e){}
   const b=$('zModeBtn');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Stop FF Zone':'Start FF Zone';
-  $('zModeNote').textContent=on?'On: the page follows your players from game to game. Picking a game yourself turns it off.':'Jumps between games to follow your players, like RedZone: red-zone trips first, then big moments and drives with your starters.';
+  $('zModeNote').textContent=on?'On: following your starters from game to game. Picking a game yourself turns it off.':'Jumps between games to follow your starters, like RedZone.';
   if(on){autoMode=false;zoneSwitchAt=0;refreshScores(true).then(()=>{zoneRefresh();zoneDecide()})}
   else if(G&&G.remote&&G.live)setLive('ok',`Live \u00b7 updated ${clock()}`,true,'Follow live games');
   else setLive('idle','FF Zone is off.',true,'Follow live games');
@@ -1704,6 +1825,13 @@ gp.onchange=()=>{if(zoneMode)setZoneMode(false);autoMode=false;const v=gp.value;
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$('tabbar').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#tabbar button')],k=bs.indexOf(document.activeElement);if(k<0)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=bs[(k+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();setTab(n.dataset.t)}});
+$('layoutPick').onchange=()=>{try{localStorage.setItem('dt.layout',$('layoutPick').value)}catch(e){}applyLayout()};
+$('setBtn').onclick=()=>{const o=document.documentElement.dataset.controls!=='open';document.documentElement.dataset.controls=o?'open':'';$('setBtn').setAttribute('aria-expanded',String(o))};
+mqNarrow.addEventListener('change',applyLayout);
+applyLayout();
 $('zModeBtn').onclick=()=>setZoneMode(!zoneMode);
 $('zMore').onclick=()=>{zoneShow+=12;renderZone()};
 $('zAll').onclick=()=>{zoneBigOnly=false;zoneShow=6;renderZone()};$('zBig').onclick=()=>{zoneBigOnly=true;zoneShow=6;renderZone()};

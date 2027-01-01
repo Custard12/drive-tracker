@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: game picker + scoreboard band on top; field + play feed on the left, Catch Me Up / Call the play / leaderboard rail on the right; stacks on phones */
+/* Layout: game picker + scoreboard band on top; field + play feed on the left, Catch Me Up / Call the play rail on the right; stacks on phones */
 :root{
   --bg:#E9EDF1; --surface:#FFFFFF; --ink:#13202C; --muted:#5A6B7B; --line:#D3DAE2;
   --accent:#E2622B; --accent-ink:#FFFFFF;
@@ -107,11 +107,6 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
 .mystats{display:flex;gap:16px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mystats b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);line-height:1.1}
-.lb{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:r}
-.lb li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.lb li::before{counter-increment:r;content:counter(r);font-family:var(--display);font-weight:700;color:var(--muted)}
-.lb li.me{background:var(--bg);font-weight:600}
-.lb .p{font-family:var(--display);font-weight:700;font-size:17px}
 .note{font-size:11px;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
 @media (max-width:520px){.score{font-size:32px}.tname small{display:none}.chip{width:34px;height:34px;font-size:14px}.board{padding:10px 12px;gap:8px}.mid .dd{font-size:16px}}
@@ -184,7 +179,7 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
       </section>
 
       <section class="card" aria-label="Call the play">
-        <h2>Call the play <small>+10 per correct call</small></h2>
+        <h2>Call the play <small>+10 per correct call, +5 on a streak of 3 or more</small></h2>
         <div class="situ" id="situ"></div>
         <div class="timer"><i id="timerBar"></i></div>
         <div class="picks">
@@ -201,11 +196,6 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
         </div>
       </section>
 
-      <section class="card" aria-label="Friends leaderboard">
-        <h2>Friends <small>This game</small></h2>
-        <ol class="lb" id="lb"></ol>
-        <div class="note">Maya, Dev and Sam are sample friends for the demo. A streak of 3 or more adds 5 bonus points.</div>
-      </section>
     </div>
   </div>
   <p class="foot">Plays, scores and win chances come from ESPN’s public play-by-play feed. Live games are fetched every 20 seconds; the saved games were captured Dec 4, 2026. Ball paths are drawn from each play's description (direction, depth and yards gained), not from player tracking data. The field is always drawn with the home team driving left to right.</p>
@@ -417,11 +407,9 @@ function animate(p,done,instant){
 // ---------- state helpers ----------
 function fresh(join){
   const st={i:join,join,phase:'idle',pick:null,me:{pts:0,ok:0,n:0,streak:0},
-    friends:[{name:'Maya',pts:0,acc:.6,streak:0},{name:'Dev',pts:0,acc:.52,streak:0},{name:'Sam',pts:0,acc:.45,streak:0}],
-    seed:+G.id%100000+join*31+7, seen:join};
+    seen:join};
   return st;
 }
-function rnd(){S.seed=(S.seed*16807)%2147483647;return (S.seed-1)/2147483646}
 const isSnap=p=>['run','pass','punt','fg'].includes(cat(p))&&p.sy!=null&&p.dn>0;
 const snapAns=p=>cat(p);
 function scoreAfter(i){if(i<0)return {h:0,a:0};const p=G.plays[i];return {h:p.hs,a:p.as}}
@@ -473,9 +461,6 @@ function renderFeed(){
 }
 function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
-  const rows=[{name:'You',pts:S.me.pts,me:true}].concat(S.friends).sort((a,b)=>b.pts-a.pts);
-  $('lb').innerHTML='';
-  rows.forEach(r=>{const li=document.createElement('li');if(r.me)li.className='me';li.innerHTML='<span></span><span class="p"></span>';li.children[0].textContent=r.name;li.children[1].textContent=r.pts;$('lb').appendChild(li)});
 }
 
 // ---------- Catch Me Up ----------
@@ -617,14 +602,7 @@ function choose(v){
   const bar=$('timerBar');bar.style.transition='none';bar.style.transform='scaleX(0)';
 }
 function award(ans,pick,who){if(!pick)return 0;if(pick===ans){who.streak++;return 10+(who.streak>=3?5:0)}who.streak=0;return 0}
-function friendGuess(f,p){
-  const ans=snapAns(p);
-  if(rnd()<f.acc)return ans;
-  const opts=p.dn===4?['punt','fg','pass','run']:['run','pass'];
-  const wrong=opts.filter(o=>o!==ans);return wrong[Math.floor(rnd()*wrong.length)];
-}
 function commit(p){
-  if(isSnap(p))S.friends.forEach(f=>f.pts+=award(snapAns(p),friendGuess(f,p),f));
   S.i++;
   renderBoard();renderFeed();renderStats();
 }
@@ -651,7 +629,7 @@ function stepAway(){
   if(S.phase!=='predict')return;
   clearFlow();
   const from=S.i;let snaps=0;S.missed=S.missed||new Set();
-  while(S.i<G.plays.length&&snaps<8){const p=G.plays[S.i];if(isSnap(p))snaps++;S.missed.add(S.i);if(isSnap(p))S.friends.forEach(f=>f.pts+=award(snapAns(p),friendGuess(f,p),f));S.i++}
+  while(S.i<G.plays.length&&snaps<8){const p=G.plays[S.i];if(isSnap(p))snaps++;S.missed.add(S.i);S.i++}
   setCMU('While you were away',`${S.i-from} plays you missed`,summarize(from,S.i));
   renderBoard();renderFeed();renderStats();
   const last=G.plays[S.i-1];

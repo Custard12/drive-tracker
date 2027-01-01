@@ -16,6 +16,10 @@ A live NFL game page that follows real play-by-play as it happens.
 - **Mobile layout:** Settings → Layout: Auto (mobile on phones), Desktop or Mobile. The mobile layout has a sticky scoreboard, a bottom tab bar (Game, Plays, Fantasy, Stats) and the game controls behind a Settings button.
 - **Matchup dashboard:** your projected final score, your chance to win the matchup, how many starters each side has left to play, and each starter's Sleeper projection, with Booming/Busting tags.
 - **Install as an app:** on Android or desktop Chrome, use Install app in Settings; on iPhone, tap Share → Add to Home Screen. It opens full screen like an app.
+- **Lineup check:** warns when a starter is out, doubtful, on IR, has no game this week or a slot is empty, and tags injured players (Q, D, OUT, IR).
+- **Opponent threats:** your opponent's plays show in the FF Zone (Opponent tab), their big plays pop up, and FF Zone mode also jumps to their red-zone trips. It can be turned off in the Fantasy card.
+- **Alerts:** an optional sound for your starters' touchdowns and turnovers, and notifications while the page is open in the background.
+- **Full names:** player stats and leaders use full names ("Joe Burrow", not "J.Burrow").
 - **Call the play:** before each snap, guess run, pass, punt or field goal, and keep score of how many you get right.
 
 Live data comes from ESPN's public play-by-play feed, read straight from the browser every 20 seconds. The page follows the current NFL week, and earlier weeks can be picked from the Week menu. A few recent finished games are saved in the page so it still works with no connection.

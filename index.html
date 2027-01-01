@@ -772,6 +772,9 @@ function setLive(state,text,showBtn,btnLabel){
   const b=$('liveBtn');b.hidden=!showBtn;b.disabled=false;if(btnLabel)b.textContent=btnLabel;
 }
 let curWeek=null, shownWeek=null;
+// Auto mode: the page picks the game for you (a live one if any, else the latest final) and jumps to the next game that kicks off.
+// Picking a game or week yourself turns it off; "Follow live games" turns it back on.
+let autoMode=true, nextKick='';
 // week omitted = whatever week the NFL feed says is current, so the page rolls over on its own
 async function goLive(week){
   $('liveBtn').disabled=true;
@@ -794,15 +797,21 @@ async function goLive(week){
       o.textContent=`${g.a} @ ${g.h} · ${when}`;if(g.state==='pre')o.disabled=true;og.appendChild(o)});
     og.hidden=false;
     const liveNow=list.filter(g=>g.state==='in');
+    const nextUp=list.filter(g=>g.state==='pre').sort((a,b)=>a.date<b.date?-1:1)[0];
+    nextKick=nextUp?` Next kickoff: ${nextUp.a} @ ${nextUp.h}, ${new Date(nextUp.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:'';
+    const lastFinal=list.filter(g=>g.state==='post').sort((a,b)=>a.date<b.date?1:-1)[0];
     if(liveNow.length){gp.value='r:'+liveNow[0].id;loadRemote(liveNow[0].id)}
-    else{
-      const nextUp=list.filter(g=>g.state==='pre').sort((a,b)=>a.date<b.date?-1:1)[0];
-      const when=nextUp?` Next kickoff: ${nextUp.a} @ ${nextUp.h}, ${new Date(nextUp.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:'';
-      setLive('idle',`Week ${shownWeek||''} loaded. No games are in progress right now.${when} Finished games are in the Game list.`,true,'Refresh list');
-    }
+    else if(autoMode&&lastFinal&&!week){gp.value='r:'+lastFinal.id;loadRemote(lastFinal.id)}
+    else setLive('idle',`Week ${shownWeek||''} loaded. No games are in progress right now.${nextKick} Finished games are in the Game list.`,true,autoMode?'Refresh list':'Follow live games');
   }catch(e){setLive('err',liveMsg(e),true,'Go live')}
 }
 // Re-check the current week now and then so an open page rolls over to the next week by itself
+// In auto mode, check the scoreboard every minute and jump to a game the moment it goes live
+async function autoCheck(){
+  if(!autoMode||!(mcp||direct)||document.hidden||(G&&G.remote&&G.live))return;
+  try{const res=await remote('list');if((res.games||[]).some(g=>g.state==='in'))goLive()}catch(e){}
+}
+setInterval(autoCheck,60000);
 setInterval(()=>{if((mcp||direct)&&curWeek&&shownWeek===curWeek&&!(G&&G.remote&&G.live)&&!document.hidden)goLive()},15*60*1000);
 async function loadRemote(id){
   stopPoll();clearFlow();
@@ -813,7 +822,8 @@ async function loadRemote(id){
     if(tok!==loadToken)return;
     g.remote=true;showGame(g);
     if(g.live){setLive('ok',`Live · updated ${clock()}`,false);schedulePoll()}
-    else setLive('idle',g.state==='post'?'Final. Loaded from the live feed.':'This game has not started yet.',true,'Refresh list');
+    else if(autoMode)setLive('idle',`No game is on right now, so this is the latest final. The page switches to the next game as soon as it kicks off.${nextKick}`,false);
+    else setLive('idle',g.state==='post'?'Final. Loaded from the live feed.':'This game has not started yet.',true,'Follow live games');
   }catch(e){if(tok===loadToken)setLive('err',liveMsg(e),true,'Try again')}
 }
 function clock(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})}
@@ -855,12 +865,14 @@ const ogSaved=$('ogSaved');
 GAMES.forEach(g=>{const o=document.createElement('option');o.value=g.id;
   const day=new Date(g.date).toLocaleDateString(undefined,{weekday:'short'});
   o.textContent=`Wk ${g.wk} · ${g.away.abbr} @ ${g.home.abbr} · ${g.live?'saved at halftime':day}`;ogSaved.appendChild(o)});
-gp.onchange=()=>{const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);if(mcp||direct)setLive('idle','Showing a saved game. Pick a game under “This week” for the live feed.',true,'Refresh list')}};
+gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);if(mcp||direct)setLive('idle','Showing a saved game. Auto mode is off while you pick games yourself.',true,'Follow live games')}};
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
-$('liveBtn').onclick=()=>{const v=gp.value;if(v.startsWith('r:')&&$('liveBtn').textContent!=='Refresh list')loadRemote(v.slice(2));else goLive(shownWeek&&shownWeek!==curWeek?shownWeek:undefined)};
-$('weekPick').onchange=()=>{const w=+$('weekPick').value;goLive(w===curWeek?undefined:w)};
+$('liveBtn').onclick=()=>{const t=$('liveBtn').textContent,v=gp.value;
+  if(t==='Follow live games'||t==='Go live'){autoMode=true;goLive();return}
+  if(v.startsWith('r:')&&t!=='Refresh list')loadRemote(v.slice(2));else goLive(shownWeek&&shownWeek!==curWeek?shownWeek:undefined)};
+$('weekPick').onchange=()=>{const w=+$('weekPick').value;if(w!==curWeek)autoMode=false;goLive(w===curWeek?undefined:w)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pollT&&G&&G.remote&&G.live){stopPoll();poll()}});
 loadGame(GAMES[0].id);
 (async()=>{
@@ -872,6 +884,7 @@ loadGame(GAMES[0].id);
   try{mcp=await c.use('mcp')}catch(e){mcp=null}
   if(!mcp){setLive('off','Live mode is not available in this view. Showing saved recent games.',false);return}
   setLive('ready','Live mode reads the NFL feed through your Composio connector.',true,'Go live');
+  goLive();
 })();
 })();
 </script>

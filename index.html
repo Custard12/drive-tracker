@@ -108,6 +108,58 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .mystats{display:flex;gap:16px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mystats b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);line-height:1.1}
 .note{font-size:11px;color:var(--muted)}
+.scores{overflow-x:auto;scrollbar-width:thin;margin:0 -2px;padding:2px}
+.scores ul{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.scores li{flex:none}
+.sc{font:inherit;display:grid;grid-template-columns:auto auto;gap:0 14px;min-width:124px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.sc .t{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.sc .t i{width:8px;height:8px;border-radius:2px;flex:none}
+.sc .n{font-family:var(--display);font-weight:700;font-size:15px;text-align:right}
+.sc .dim{color:var(--muted)}
+.sc .st{grid-column:1/-1;font-size:11px;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.sc[data-state="in"] .st{color:#D93A2B;font-weight:600}
+.sc .fan{display:none;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--accent)}
+.sc.mine .fan{display:inline}
+.sc[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sc:disabled{cursor:default;opacity:.85}
+.sc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sc.flash{animation:scflash 1.2s ease-in-out 3}
+.fan-form{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.fan-form label{display:grid;gap:4px;flex:1 1 170px;font-size:12px;color:var(--muted)}
+.fan-form input,.fan-form select{font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);min-width:0}
+.fan-form input:focus-visible,.fan-form select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fmsg{font-size:13px;color:var(--muted)}
+.fmsg.err{color:var(--bad)}
+.fmatch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.fmatch .side{min-width:0}
+.fmatch .side b{display:block;font-family:var(--display);font-size:30px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.fmatch .side span{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.fmatch .side.r{text-align:right}
+.fmatch .vs{font-size:12px;color:var(--muted);padding-bottom:4px}
+.fmatch .side.lead b{color:var(--good)}
+.fsec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 -4px}
+.flist{list-style:none;margin:0;padding:0}
+.flist li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.flist li:last-child{border-bottom:0}
+.flist .pos{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.flist .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist .sub{display:block;font-size:11px;font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.flist .sub.live{color:#D93A2B;font-weight:600}
+.flist .pts{font-family:var(--display);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.flist li.here{box-shadow:inset 3px 0 0 var(--accent);padding-left:9px}
+.fan details summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+.fan .row{display:flex;gap:8px;flex-wrap:wrap}
+.feed li.fan-row button{box-shadow:inset 3px 0 0 var(--accent)}
+.tagm.fan{background:var(--accent);color:var(--accent-ink)}
+@keyframes scflash{50%{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}}
+.wcwrap{position:relative}
+#wc{display:block;width:100%;height:180px;touch-action:pan-y}
+#wc .swing{cursor:pointer;outline:none}
+#wc .swing:focus-visible .ring{stroke:var(--accent);stroke-width:3}
+.wctip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;line-height:1.35;padding:6px 8px;border-radius:6px;width:max-content;max-width:240px;z-index:2}
+.wctip b{display:block;font-weight:600}
+@media (prefers-reduced-motion:reduce){.sc.flash{animation:none;border-color:var(--accent)}}
 .shead{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em}
 .shead span:first-child{padding-left:7px}
 .shead span:last-child{text-align:right;padding-right:7px}
@@ -158,6 +210,8 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
     </div>
   </div>
 
+  <nav class="scores" id="scores" aria-label="This week's scores" hidden><ul id="scoresList"></ul></nav>
+
   <div class="livebar" id="livebar" data-state="off" aria-live="polite">
     <span class="dot" aria-hidden="true"></span>
     <span id="liveText">Checking whether live mode is available…</span>
@@ -198,6 +252,12 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
         <p class="caption" id="caption" aria-live="polite"></p>
       </section>
 
+      <section class="card" aria-label="Win chance">
+        <h2>Win chance <small id="wcSub"></small></h2>
+        <div class="wcwrap"><svg id="wc" role="img" aria-label="Win chance over the game"></svg><div class="wctip" id="wcTip" hidden></div></div>
+        <div class="note" id="wcNote"></div>
+      </section>
+
       <section class="card">
         <h2>Play by play <small>Tap a play to replay it</small></h2>
         <ul class="feed" id="feed"></ul>
@@ -228,6 +288,11 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
           <div><b id="stAcc">0/0</b>Correct</div>
           <div><b id="stStreak">0</b>Streak</div>
         </div>
+      </section>
+
+      <section class="card fan" aria-label="Fantasy">
+        <h2>Fantasy <small id="fanSub">Sleeper</small></h2>
+        <div id="fanBody"></div>
       </section>
 
       <section class="card" aria-label="Game stats">
@@ -489,7 +554,66 @@ function renderBoard(){
   }
   $('wpA').style.width=(100-w)+'%';$('wpH').style.width=w+'%';
   $('wpAl').textContent=`${G.away.abbr} ${100-w}% to win`;$('wpHl').textContent=`${G.home.abbr} ${w}%`;
+  renderWinChart();
 }
+function secsOf(p){const [m,s2]=String(p.c||'0:00').split(':').map(Number);const left=(m||0)*60+(s2||0);
+  return p.q<=4?(p.q-1)*900+(900-left):3600+(p.q-5)*600+Math.max(0,600-left)}
+function renderWinChart(){
+  const svg=$('wc');if(!G||!svg)return;
+  const W=Math.max(280,Math.round(svg.getBoundingClientRect().width||600)),H=180,L=44,R=12,TP=10,B=22;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';$('wcTip').hidden=true;
+  const upto=Math.min(S.i,G.plays.length), pts=[{x:0,w:wpAfter(-1),i:-1}];
+  for(let i=0;i<upto;i++){const p=G.plays[i];pts.push({x:Math.max(secsOf(p),pts[pts.length-1].x),w:p.w,i})}
+  const last=pts[pts.length-1], maxX=Math.max(3600,last.x);
+  const X=x=>L+x/maxX*(W-L-R), Y=w=>TP+(1-w/100)*(H-TP-B), mid=Y(50);
+  // quarters
+  const qs=maxX>3600?[0,900,1800,2700,3600,maxX]:[0,900,1800,2700,3600];
+  qs.forEach((q,k)=>{if(k>0&&k<qs.length-1)el('line',{x1:X(q),x2:X(q),y1:TP,y2:H-B,stroke:'var(--line)','stroke-width':1},svg);
+    if(k<qs.length-1){const t=el('text',{x:(X(q)+X(qs[k+1]))/2,y:H-6,'text-anchor':'middle','font-size':11,fill:'var(--muted)'},svg);t.textContent=k<4?'Q'+(k+1):'OT'}});
+  el('line',{x1:L,x2:W-R,y1:mid,y2:mid,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'3 4',opacity:.6},svg);
+  // team labels: home on top, away at the bottom
+  const lab=(y,t,c)=>{el('rect',{x:2,y:y-8,width:4,height:12,rx:1,fill:c},svg);const e=el('text',{x:10,y:y+2,'font-size':12,'font-weight':700,fill:'var(--ink)','font-family':'var(--display)','letter-spacing':'.04em'},svg);e.textContent=t};
+  lab(TP+8,G.home.abbr,G.home.color);lab(H-B-6,G.away.abbr,G.away.color);
+  const m5=el('text',{x:L-6,y:mid+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'},svg);m5.textContent='50%';
+  // filled area between the line and 50%, in the colour of the team that is ahead
+  const line=pts.map((p,k)=>(k?'L':'M')+X(p.x).toFixed(1)+','+Y(p.w).toFixed(1)).join('');
+  const area=`M${X(0)},${mid}`+line.replace(/^M/,'L')+`L${X(last.x).toFixed(1)},${mid}Z`;
+  const defs=el('defs',{},svg), id='wc'+Math.random().toString(36).slice(2,7);
+  const c1=el('clipPath',{id:id+'t'},defs);el('rect',{x:0,y:0,width:W,height:mid},c1);
+  const c2=el('clipPath',{id:id+'b'},defs);el('rect',{x:0,y:mid,width:W,height:H},c2);
+  el('path',{d:area,fill:G.home.color,opacity:.3,'clip-path':`url(#${id}t)`},svg);
+  el('path',{d:area,fill:G.away.color,opacity:.3,'clip-path':`url(#${id}b)`},svg);
+  el('path',{d:line,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  // biggest swings so far
+  const sw=pts.slice(1).map((p,k)=>({p,d:p.w-pts[k].w})).filter(o=>Math.abs(o.d)>=7).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+  sw.forEach(({p,d})=>{const pl=G.plays[p.i],who=d>0?G.home:G.away;
+    const g=el('g',{class:'swing',tabindex:0,role:'button','aria-label':`Replay ${QN(pl.q)} ${pl.c}: ${who.abbr} win chance up ${Math.abs(d)} points. ${shortText(pl.x)}`},svg);
+    el('circle',{cx:X(p.x),cy:Y(p.w),r:14,fill:'transparent'},g);
+    el('circle',{class:'ring',cx:X(p.x),cy:Y(p.w),r:6,fill:who.color,stroke:'var(--surface)','stroke-width':2},g);
+    g.onclick=()=>replayPlay(p.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();replayPlay(p.i)}};
+    g.onpointerenter=()=>showTip(p);});
+  $('wcNote').textContent=sw.length?'Dots mark the biggest swings so far. Tap one to replay the play.':'No big swings yet. The biggest ones get a dot you can tap to replay.';
+  el('circle',{cx:X(last.x),cy:Y(last.w),r:4,fill:'var(--ink)',stroke:'var(--surface)','stroke-width':2},svg);
+  // hover crosshair
+  const cross=el('line',{y1:TP,y2:H-B,stroke:'var(--muted)','stroke-width':1,visibility:'hidden'},svg);
+  const dot=el('circle',{r:4,fill:'var(--ink)',stroke:'var(--surface)','stroke-width':2,visibility:'hidden','pointer-events':'none'},svg);
+  svg.insertBefore(cross,svg.querySelector('.swing')||null);
+  function showTip(p){
+    const x=X(p.x),y=Y(p.w),tip=$('wcTip');
+    cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible');
+    dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('visibility','visible');
+    tip.innerHTML='';const b=document.createElement('b');
+    if(p.i<0){b.textContent='Kickoff';tip.append(b,`${G.home.abbr} ${p.w}% · ${G.away.abbr} ${100-p.w}%`)}
+    else{const pl=G.plays[p.i];b.textContent=`${QN(pl.q)} ${pl.c} · ${G.home.abbr} ${p.w}% · ${G.away.abbr} ${100-p.w}%`;const t=shortText(pl.x);tip.append(b,t.length>110?t.slice(0,108)+'…':t)}
+    tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x-tw/2),W-tw)+'px';tip.style.top=(y<H/2?y+12:Math.max(0,y-12-tip.offsetHeight))+'px';
+  }
+  svg.onpointermove=e=>{if(e.target.closest&&e.target.closest('.swing'))return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;
+    let best=pts[0];for(const p of pts)if(Math.abs(X(p.x)-x)<Math.abs(X(best.x)-x))best=p;showTip(best)};
+  svg.onpointerleave=()=>{$('wcTip').hidden=true;cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')};
+  const home=last.w;$('wcSub').textContent=home===50?'Even':(home>50?`${G.home.abbr} ${home}%`:`${G.away.abbr} ${100-home}%`);
+  svg.setAttribute('aria-label',`Win chance over the game so far. Now ${G.home.abbr} ${home}%, ${G.away.abbr} ${100-home}%.`);
+}
+let wcResize;window.addEventListener('resize',()=>{clearTimeout(wcResize);wcResize=setTimeout(()=>{if(G)renderWinChart()},150)});
 function feedItem(i){
   const p=G.plays[i];
   const li=document.createElement('li');const b=document.createElement('button');b.type='button';
@@ -499,13 +623,16 @@ function feedItem(i){
   b.querySelector('.txt').textContent=shortText(p.x);
   if(p.sc){li.className='score-row';addTag(b,'Score')}
   if(p.to)addTag(b,'Turnover');
+  const fr=fantasyInPlay(p);
+  if(fr.length){li.classList.add('fan-row');fr.forEach(r=>addTag(b,r,'fan'))}
   if(i<S.join)addTag(b,'Before you joined');
   else if(S.missed&&S.missed.has(i))addTag(b,'Missed');
   b.setAttribute('aria-label','Replay: '+p.x);
-  b.onclick=()=>{if(S.phase==='animating')return;animate(p,null);$('caption').innerHTML='';const s=document.createElement('b');s.textContent='REPLAY · ';$('caption').append(s,shortText(p.x))};
+  b.onclick=()=>replayPlay(i);
   li.appendChild(b);return li;
 }
-function addTag(b,t){const s=document.createElement('span');s.className='tagm';s.textContent=t;b.querySelector('.txt').appendChild(s)}
+function replayPlay(i){const p=G.plays[i];if(!p||S.phase==='animating')return;animate(p,null);$('caption').innerHTML='';const s=document.createElement('b');s.textContent='REPLAY · ';$('caption').append(s,shortText(p.x))}
+function addTag(b,t,extra){const s=document.createElement('span');s.className='tagm'+(extra?' '+extra:'');s.textContent=t;b.querySelector('.txt').appendChild(s)}
 function renderFeed(){
   const f=$('feed');f.innerHTML='';
   for(let i=S.i-1;i>=0&&i>=S.i-60;i--)f.appendChild(feedItem(i));
@@ -515,6 +642,7 @@ function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
   renderGameStats();
   renderPlayerStats();
+  if(FAN&&FAN.me)renderFantasy();
 }
 // ---------- game stats (from plays already shown, so replays never spoil) ----------
 function statName(s){return s.replace(/^\s*(\([^)]*\)\s*)+/,'').replace(/\S+ reported in as eligible\.?\s*/gi,'').trim()}
@@ -933,7 +1061,7 @@ function start(ji){
 }
 
 // ---------- live feed (through the viewer's Composio connector) ----------
-const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgb3V0LmFwcGVuZCh7J2lkJzplWydpZCddLCdhJzp0LmdldCgnYXdheScpLCdoJzp0LmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
+const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIG91dC5hcHBlbmQoeydpZCc6ZVsnaWQnXSwnYSc6dC5nZXQoJ2F3YXknKSwnaCc6dC5nZXQoJ2hvbWUnKSwnYXMnOnNjLmdldCgnYXdheScpLCdocyc6c2MuZ2V0KCdob21lJyksJ2FjJzpjby5nZXQoJ2F3YXknKSwnaGMnOmNvLmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
 const SERVER='Composio', TOOL='COMPOSIO_REMOTE_BASH_TOOL', POLL_MS=20000;
 const FATAL=['needs_reauth','server_not_connected','selection_required','not_in_manifest','approval_required','consent_required','blocked_by_policy','not_granted','capability_disabled','capability_removed','server_not_found'];
 let mcp=null, pollT=null, loadToken=0;
@@ -956,8 +1084,8 @@ async function fetchFeed(mode,id){
   return mode==='list'?extractList(d):extractGame(d);
 }
 function extractList(d){
-  const games=(d.events||[]).map(e=>{const c=e.competitions[0],st=e.status.type,t={};c.competitors.forEach(x=>t[x.homeAway]=x.team.abbreviation);
-    return {id:e.id,a:t.away,h:t.home,date:e.date,state:st.state,detail:st.shortDetail}});
+  const games=(d.events||[]).map(e=>{const c=e.competitions[0],st=e.status.type,t={},sc={},co={};c.competitors.forEach(x=>{t[x.homeAway]=x.team.abbreviation;sc[x.homeAway]=+(x.score||0);co[x.homeAway]='#'+(x.team.color||'555555')});
+    return {id:e.id,a:t.away,h:t.home,as:sc.away,hs:sc.home,ac:co.away,hc:co.home,date:e.date,state:st.state,detail:st.shortDetail}});
   let weeks=[];
   ((d.leagues||[{}])[0].calendar||[]).forEach(c=>{if(c.value==='2')weeks=(c.entries||[]).map(x=>({v:+x.value,l:x.label||''}))});
   return {week:(d.week||{}).number,season:(d.season||{}).year,type:(d.season||{}).type,weeks,games};
@@ -1029,6 +1157,7 @@ async function goLive(week){
     const res=await remote('list',week);
     const list=Array.isArray(res)?res:(res.games||[]);
     if(!week&&res.week)curWeek=res.week;
+    if(!week)renderScores(list);
     shownWeek=res.week||week||curWeek;
     const wp=$('weekPick');
     if(res.weeks&&res.weeks.length&&!wp.options.length){
@@ -1053,11 +1182,188 @@ async function goLive(week){
 }
 // Re-check the current week now and then so an open page rolls over to the next week by itself
 // In auto mode, check the scoreboard every minute and jump to a game the moment it goes live
-async function autoCheck(){
-  if(!autoMode||!(mcp||direct)||document.hidden||(G&&G.remote&&G.live))return;
-  try{const res=await remote('list');if((res.games||[]).some(g=>g.state==='in'))goLive()}catch(e){}
+// ---------- Sleeper fantasy sync (read-only, public Sleeper API, straight from the browser) ----------
+const SLP='https://api.sleeper.app/v1/';
+const FK='dt.sleeper', FPK='dt.sleeperPlayers';
+let FAN=null;            // {user,uid,league,leagueName,roster,season,week,rosterPos,me:{...},opp:{...}|null,players:{id:[first,last,team,pos]}}
+let fanTimer=null, fanBusy=false;
+const slpTeam=t=>t==='WAS'?'WSH':t==='OAK'?'LV':t;
+async function slp(path){const r=await fetch(SLP+path);if(!r.ok)throw new Error('Sleeper answered '+r.status);return r.json()}
+function fanSave(){try{if(FAN)localStorage.setItem(FK,JSON.stringify({user:FAN.user,uid:FAN.uid,league:FAN.league,roster:FAN.roster}));else localStorage.removeItem(FK)}catch(e){}}
+function fanLoadSaved(){try{return JSON.parse(localStorage.getItem(FK)||'null')}catch(e){return null}}
+function fanEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function fanMsg(text,err){const b=$('fanBody');const m=fanEl('p','fmsg'+(err?' err':''),text);m.setAttribute('role',err?'alert':'status');return m}
+function renderFanForm(msg,err){
+  const b=$('fanBody');b.innerHTML='';$('fanSub').textContent='Sleeper';
+  const f=fanEl('form','fan-form');
+  const lab=fanEl('label',null,'Sleeper username');const inp=document.createElement('input');inp.id='fanUser';inp.autocomplete='username';inp.autocapitalize='off';inp.spellcheck=false;inp.required=true;
+  const saved=fanLoadSaved();if(saved&&saved.user)inp.value=saved.user;
+  lab.appendChild(inp);const go=fanEl('button','btn primary','Connect');go.type='submit';f.append(lab,go);
+  f.onsubmit=e=>{e.preventDefault();const u=inp.value.trim();if(u)fanConnect(u)};
+  b.appendChild(f);
+  b.appendChild(msg?fanMsg(msg,err):fanMsg('Shows your matchup, your players\u2019 points, and tags their plays in the play by play. Read-only: only public league data is read from Sleeper, and your username is saved on this device.'));
 }
-setInterval(autoCheck,60000);
+async function fanConnect(user,leagueId,rosterId){
+  if(fanBusy)return;fanBusy=true;
+  const b=$('fanBody');b.innerHTML='';b.appendChild(fanMsg('Connecting to Sleeper\u2026'));
+  try{
+    const u=await slp('user/'+encodeURIComponent(user));
+    if(!u||!u.user_id){fanBusy=false;renderFanForm(`No Sleeper user named \u201c${user}\u201d. Check the spelling of the username (not the team name).`,true);return}
+    const st=await slp('state/nfl');
+    const season=st.league_season||st.season;
+    const leagues=(await slp(`user/${u.user_id}/leagues/nfl/${season}`))||[];
+    if(!leagues.length){fanBusy=false;renderFanForm(`${u.display_name||user} has no ${season} NFL leagues on Sleeper.`,true);return}
+    let lg=leagues.find(l=>l.league_id===leagueId);
+    if(!lg&&leagues.length===1)lg=leagues[0];
+    if(!lg){fanBusy=false;renderLeaguePick(u,leagues);return}
+    FAN={user:u.username||user,uid:u.user_id,display:u.display_name||user,league:lg.league_id,leagueName:lg.name,season,week:st.week||st.display_week,seasonType:st.season_type,rosterPos:lg.roster_positions||[],players:{}};
+    fanSave();
+    await fanRefresh(true);
+  }catch(e){FAN=null;renderFanForm(window.claude?'Fantasy sync works on the github.io version of this page, where the browser can reach Sleeper directly.':'Could not reach Sleeper. Check your connection and try again.',true)}
+  fanBusy=false;
+}
+function renderLeaguePick(u,leagues){
+  const b=$('fanBody');b.innerHTML='';
+  const f=fanEl('form','fan-form');const lab=fanEl('label',null,'Pick a league');const sel=document.createElement('select');
+  leagues.forEach(l=>{const o=document.createElement('option');o.value=l.league_id;o.textContent=l.name;sel.appendChild(o)});
+  lab.appendChild(sel);const go=fanEl('button','btn primary','Use this league');go.type='submit';f.append(lab,go);
+  f.onsubmit=e=>{e.preventDefault();fanConnect(u.username||u.display_name,sel.value)};
+  b.append(fanMsg(`${u.display_name} is in ${leagues.length} leagues.`),f);
+}
+// Sleeper's full player list is large (about 2.5 MB), so fetch it at most once a day and keep only this league's players
+async function fanPlayers(ids){
+  let cache=null;try{cache=JSON.parse(localStorage.getItem(FPK)||'null')}catch(e){}
+  const fresh=cache&&cache.league===FAN.league&&Date.now()-cache.t<20*3600*1000;
+  if(fresh&&ids.every(id=>id==='0'||cache.map[id]))return cache.map;
+  const b=$('fanBody');if(!b.querySelector('.fmatch')){b.innerHTML='';b.appendChild(fanMsg('Loading the Sleeper player list (about 2.5 MB, at most once a day)\u2026'))}
+  const all=await slp('players/nfl');const map={};
+  ids.forEach(id=>{const p=all[id];if(p)map[id]=[p.first_name||'',p.last_name||'',p.team||'',p.position||'']});
+  try{localStorage.setItem(FPK,JSON.stringify({t:Date.now(),league:FAN.league,map}))}catch(e){}
+  return map;
+}
+async function fanRefresh(first){
+  if(!FAN)return;
+  try{
+    const [users,rosters,matchups]=await Promise.all([slp(`league/${FAN.league}/users`),slp(`league/${FAN.league}/rosters`),slp(`league/${FAN.league}/matchups/${FAN.week}`)]);
+    const mine=rosters.find(r=>r.owner_id===FAN.uid||(r.co_owners||[]).includes(FAN.uid));
+    if(!mine){FAN=null;fanSave();renderFanForm('You don\u2019t have a team in that league.',true);return}
+    const uname=id=>{const x=(users||[]).find(v=>v.user_id===id);return x?((x.metadata||{}).team_name||x.display_name):'Team'};
+    const mm=(matchups||[]).find(m=>m.roster_id===mine.roster_id)||null;
+    const om=mm&&mm.matchup_id!=null?(matchups.find(m=>m.matchup_id===mm.matchup_id&&m.roster_id!==mine.roster_id)||null):null;
+    const oppRoster=om?rosters.find(r=>r.roster_id===om.roster_id):null;
+    const side=(r,m)=>({name:uname(r.owner_id),starters:(m&&m.starters)||r.starters||[],players:r.players||[],pts:m?(m.custom_points??m.points??0):0,pp:(m&&m.players_points)||{}});
+    const ids=[...new Set([...(mine.players||[]),...(mine.starters||[]),...(oppRoster?[...(oppRoster.players||[]),...((om&&om.starters)||[])]:[])])];
+    FAN.players=await fanPlayers(ids);
+    FAN.me=side(mine,mm);FAN.opp=oppRoster?side(oppRoster,om):null;FAN.hasMatch=!!mm;FAN.updated=new Date();
+    renderFantasy();renderScores();if(G&&S)renderFeed();
+  }catch(e){
+    if(first){FAN=null;renderFanForm('Could not load your league from Sleeper. Try again in a moment.',true)}
+    else{const b=$('fanBody');const old=b.querySelector('.fmsg.err');if(old)old.remove();b.appendChild(fanMsg('Could not refresh from Sleeper. Showing the last numbers.',true))}
+  }
+  fanSchedule();
+}
+function fanSchedule(){clearTimeout(fanTimer);if(!FAN)return;
+  const anyLive=(scoreList||[]).some(g=>g.state==='in');fanTimer=setTimeout(()=>{if(!document.hidden)fanRefresh();else fanSchedule()},anyLive?60000:10*60000)}
+function fp(id){const p=FAN&&FAN.players[id];return p?{f:p[0],l:p[1],t:slpTeam(p[2]),pos:p[3],n:p[3]==='DEF'?p[0]+' '+p[1]:(p[0]+' '+p[1]).trim()}:null}
+// ESPN writes players as "D.Henry" or "A.St. Brown"; match on team, last name and the first-name initial(s)
+const normLast=x=>x.toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,'').replace(/[^a-z]/g,'');
+function sameGuy(p,espn){
+  const m=espn.match(/^([A-Z][A-Za-z]{0,2})\.\s?(.+)$/);if(!m||!p||p.pos==='DEF')return false;
+  const pre=m[1].toLowerCase(),first=p.f.toLowerCase().replace(/[^a-z]/g,''),last=normLast(p.l);
+  if(!first.startsWith(pre))return false;
+  const rest=m[2];return normLast(rest)===last||normLast(rest.split(' ')[0])===last;
+}
+const ESPN_NAME=/\b[A-Z][A-Za-z]{0,2}\.(?:[A-Z][A-Za-z'\-]+)(?:\.? [A-Z][A-Za-z'\-]+)?/g;
+let fanIdx=null, fanIdxKey='';
+function fanIndex(){
+  if(!FAN||!FAN.me||!G)return [];
+  const key=G.id+'|'+(FAN.updated&&FAN.updated.getTime());if(fanIdxKey===key)return fanIdx;
+  const here=new Set([G.home.abbr,G.away.abbr]),out=[];
+  const add=(ids,role)=>ids.forEach(id=>{const p=fp(id);if(p&&here.has(p.t)&&!out.some(o=>o.id===id))out.push({id,p,role})});
+  add(FAN.me.starters,'Your starter');if(FAN.opp)add(FAN.opp.starters,'Opponent');add(FAN.me.players,'Your bench');
+  fanIdx=out;fanIdxKey=key;return out;
+}
+function fantasyInPlay(p){
+  const idx=fanIndex();if(!idx.length)return [];
+  const names=(p.x.match(ESPN_NAME)||[]);if(!names.length)return [];
+  const roles=[];idx.forEach(o=>{if(names.some(n=>sameGuy(o.p,n))&&!roles.includes(o.role))roles.push(o.role)});
+  return roles;
+}
+function fantasyCount(a,h){if(!FAN||!FAN.me)return 0;return FAN.me.starters.filter(id=>{const p=fp(id);return p&&(p.t===a||p.t===h)}).length}
+function gameFor(team){return (scoreList||[]).find(g=>g.a===team||g.h===team)}
+function renderFantasy(){
+  if(!FAN||!FAN.me)return;
+  const b=$('fanBody');b.innerHTML='';
+  $('fanSub').textContent=`${FAN.leagueName} \u00b7 Week ${FAN.week}`;
+  const me=FAN.me,op=FAN.opp;
+  if(FAN.hasMatch&&op){
+    const m=fanEl('div','fmatch');
+    const sd=(t,cls,lead)=>{const d=fanEl('div','side'+(cls?' '+cls:'')+(lead?' lead':''));d.append(fanEl('b',null,t.pts.toFixed(2)),fanEl('span',null,t.name));return d};
+    m.append(sd(me,'',me.pts>op.pts),fanEl('span','vs','vs'),sd(op,'r',op.pts>me.pts));b.appendChild(m);
+  } else b.appendChild(fanMsg(FAN.seasonType!=='regular'?'Fantasy season is over.':`${me.name}: no matchup this week${me.pts?`, ${me.pts.toFixed(2)} points`:''}. Teams knocked out of the playoffs have no game.`));
+  // stats from plays already shown, to put next to players in this game
+  const seen=G?computePlayers(Math.min(S.i,G.plays.length)):[];
+  const line=p=>{const r=seen.find(x=>T(x.team).abbr===p.t&&sameGuy(p,x.name));if(!r)return '';
+    const bits=[];if(r.att)bits.push(`${r.comp}/${r.att}, ${r.py} pass yds`+(r.ptd?`, ${r.ptd} TD`:'')+(r.int?`, ${r.int} INT`:''));
+    if(r.car)bits.push(`${r.car} car, ${r.ry} yds`+(r.rtd?`, ${r.rtd} TD`:''));if(r.rec||r.tgt)bits.push(`${r.rec} rec, ${r.recy} yds`+(r.rectd?`, ${r.rectd} TD`:''));
+    if(r.fga||r.xpa)bits.push(`FG ${r.fgm}/${r.fga}, XP ${r.xpm}/${r.xpa}`);return bits.join(' \u00b7 ')};
+  const list=(ids,slots)=>{const ul=fanEl('ul','flist');
+    ids.forEach((id,k)=>{if(!id||id==='0'){const li=fanEl('li');li.append(fanEl('span','pos',slots?slots[k]:''),fanEl('span','nm','Empty slot'),fanEl('span','pts',''));ul.appendChild(li);return}
+      const p=fp(id)||{n:'Unknown player',t:'',pos:''};const li=fanEl('li');
+      const here=G&&(p.t===G.home.abbr||p.t===G.away.abbr);if(here)li.className='here';
+      const nm=fanEl('span','nm',p.n);const g=gameFor(p.t);
+      let sub=p.t?p.t+' \u00b7 '+p.pos:'', live=false;
+      if(g){if(g.state==='in'){sub+=` \u00b7 ${g.a} ${g.as}-${g.hs} ${g.h}, ${g.detail}`;live=true}else if(g.state==='pre')sub+=' \u00b7 '+new Date(g.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});else sub+=' \u00b7 Final'}
+      else if(p.t)sub+=' \u00b7 No game this week';
+      const sl=fanEl('span','sub'+(live?' live':''),sub);nm.appendChild(sl);
+      if(here){const st=line(p);if(st){const s2=fanEl('span','sub',(G.live?'So far: ':'Shown so far: ')+st);nm.appendChild(s2)}}
+      const pts=me.pp[id]??(op&&op.pp[id]);
+      li.append(fanEl('span','pos',slots?slots[k]:p.pos),nm,fanEl('span','pts',pts!=null?(+pts).toFixed(2):''));ul.appendChild(li)});
+    return ul};
+  const slots=FAN.rosterPos.filter(x=>x!=='BN'&&x!=='IR'&&x!=='TAXI').map(x=>x==='SUPER_FLEX'?'SFLX':x==='REC_FLEX'?'RFLX':x==='WRRB_FLEX'?'W/R':x);
+  b.append(fanEl('div','fsec','Your starters'),list(me.starters,slots));
+  const bench=me.players.filter(id=>!me.starters.includes(id));
+  if(bench.length){const d=document.createElement('details');d.append(fanEl('summary',null,`Bench (${bench.length})`),list(bench));b.appendChild(d)}
+  if(op){const d=document.createElement('details');d.append(fanEl('summary',null,`Opponent starters: ${op.name}`),list(op.starters,slots));b.appendChild(d)}
+  const row=fanEl('div','row');const rf=fanEl('button','btn','Refresh');rf.type='button';rf.onclick=()=>fanRefresh();
+  const ch=fanEl('button','btn','Disconnect');ch.type='button';ch.onclick=()=>{clearTimeout(fanTimer);FAN=null;fanSave();try{localStorage.removeItem(FPK)}catch(e){}fanIdxKey='';renderFanForm();renderScores();if(G)renderFeed()};
+  row.append(rf,ch);b.appendChild(row);
+  b.appendChild(fanEl('p','note',`Points are live from Sleeper (updated ${FAN.updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}), so during a replay they already count the whole game. Plays with your players are tagged in the play by play.`));
+}
+let scoreMem={}, scoreList=null, scoreTick=0;
+function renderScores(list){
+  if(list)scoreList=list;list=scoreList;
+  const nav=$('scores'),ul=$('scoresList');
+  if(!list||!list.length){nav.hidden=true;return}
+  const rank={in:0,pre:1,post:2};
+  const sorted=list.slice().sort((a,b)=>rank[a.state]-rank[b.state]||(a.state==='post'?(a.date<b.date?1:-1):(a.date<b.date?-1:1)));
+  ul.innerHTML='';
+  sorted.forEach(g=>{
+    const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='sc';b.dataset.state=g.state;b.dataset.id=g.id;
+    const pre=g.state==='pre', when=pre?new Date(g.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):g.state==='post'?'Final'+(/OT/.test(g.detail)?'/OT':''):g.detail;
+    const row=(ab,c,n,lose)=>{const t=document.createElement('span');t.className='t'+(lose?' dim':'');const i=document.createElement('i');i.style.background=c;t.append(i,ab);
+      const v=document.createElement('span');v.className='n'+(lose?' dim':'');v.textContent=pre?'':n;b.append(t,v)};
+    const post=g.state==='post';
+    row(g.a,g.ac||'#888',g.as,post&&g.as<g.hs);row(g.h,g.hc||'#888',g.hs,post&&g.hs<g.as);
+    const st=document.createElement('span');st.className='st';st.textContent=when;const fan=document.createElement('span');fan.className='fan';fan.textContent='Fantasy';st.appendChild(fan);b.appendChild(st);
+    b.setAttribute('aria-label',pre?`${g.a} at ${g.h}, ${when}. Not started`:`${g.a} ${g.as}, ${g.h} ${g.hs}, ${when}. Open this game`);
+    if(pre)b.disabled=true;
+    if(G&&G.remote&&G.id===g.id)b.setAttribute('aria-current','true');
+    const prev=scoreMem[g.id];if(prev!=null&&prev!==g.as+g.hs)b.classList.add('flash');scoreMem[g.id]=g.as+g.hs;
+    const mineN=fantasyCount(g.a,g.h);if(mineN){b.classList.add('mine');fan.textContent=mineN+' yours';b.setAttribute('aria-label',b.getAttribute('aria-label')+`. ${mineN} of your fantasy starters ${mineN===1?'plays':'play'} in this game`)}
+    b.onclick=()=>{if(pre)return;autoMode=false;gp.value='r:'+g.id;loadRemote(g.id)};
+    li.appendChild(b);ul.appendChild(li);
+  });
+  nav.hidden=false;
+}
+// Keep the scores bar fresh (every 30s, or every 60s through Composio), and in auto mode jump to a game the moment it goes live
+async function refreshScores(force){
+  if(!(mcp||direct)||document.hidden)return;
+  if(!force&&!direct&&(scoreTick++%2))return;
+  try{const res=await remote('list');const games=res.games||[];renderScores(games);
+    if(autoMode&&!(G&&G.remote&&G.live)&&games.some(g=>g.state==='in'))goLive()}catch(e){}
+}
+setInterval(refreshScores,30000);
 setInterval(()=>{if((mcp||direct)&&curWeek&&shownWeek===curWeek&&!(G&&G.remote&&G.live)&&!document.hidden)goLive()},15*60*1000);
 async function loadRemote(id){
   stopPoll();clearFlow();
@@ -1066,7 +1372,7 @@ async function loadRemote(id){
   try{
     const g=await remote('game',id);
     if(tok!==loadToken)return;
-    g.remote=true;showGame(g);
+    g.remote=true;showGame(g);renderScores();
     if(g.live){setLive('ok',`Live · updated ${clock()}`,false);schedulePoll()}
     else if(autoMode)setLive('idle',`No game is on right now, so this is the latest final. The page switches to the next game as soon as it kicks off.${nextKick}`,false);
     else setLive('idle',g.state==='post'?'Final. Loaded from the live feed.':'This game has not started yet.',true,'Follow live games');
@@ -1111,7 +1417,7 @@ const ogSaved=$('ogSaved');
 GAMES.forEach(g=>{const o=document.createElement('option');o.value=g.id;
   const day=new Date(g.date).toLocaleDateString(undefined,{weekday:'short'});
   o.textContent=`Wk ${g.wk} · ${g.away.abbr} @ ${g.home.abbr} · ${g.live?'saved at halftime':day}`;ogSaved.appendChild(o)});
-gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);if(mcp||direct)setLive('idle','Showing a saved game. Auto mode is off while you pick games yourself.',true,'Follow live games')}};
+gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);renderScores();if(mcp||direct)setLive('idle','Showing a saved game. Auto mode is off while you pick games yourself.',true,'Follow live games')}};
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
@@ -1120,8 +1426,9 @@ $('liveBtn').onclick=()=>{const t=$('liveBtn').textContent,v=gp.value;
   if(t==='Follow live games'||t==='Go live'){autoMode=true;goLive();return}
   if(v.startsWith('r:')&&t!=='Refresh list')loadRemote(v.slice(2));else goLive(shownWeek&&shownWeek!==curWeek?shownWeek:undefined)};
 $('weekPick').onchange=()=>{const w=+$('weekPick').value;if(w!==curWeek)autoMode=false;goLive(w===curWeek?undefined:w)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pollT&&G&&G.remote&&G.live){stopPoll();poll()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(pollT&&G&&G.remote&&G.live){stopPoll();poll()}refreshScores(true)});
 loadGame(GAMES[0].id);
+{const sv=fanLoadSaved();if(sv&&sv.user)fanConnect(sv.user,sv.league);else renderFanForm()}
 (async()=>{
   // Try the feed straight from the browser first; inside a claude.ai artifact this is blocked and we fall back to Composio
   try{await fetchFeed('list');direct=true}catch(e){direct=false}

@@ -10,6 +10,7 @@ A live NFL game page that follows real play-by-play as it happens.
 - **Win chance chart:** the home team's chance to win over the game so far, with the biggest swings marked. Tap a swing to replay the play.
 - **Fantasy (Sleeper):** enter your Sleeper username to see your matchup, your starters' live points and how they're doing in the game you're watching. Plays with your players are tagged in the play by play, and the scores bar shows which games have your starters. Read-only; the username is saved on your device.
 - **FF Zone:** once Sleeper is connected, a feed of every play your fantasy players are in, from every game this week, newest first, with what they did and about how many points it was worth under your league's scoring. Filter to big plays, and tap one to open it.
+- **FF Zone mode:** press Start FF Zone and the page jumps between games to follow your players, like RedZone: a red-zone trip by a team with your starters comes first, then a play one of your starters just made elsewhere (replayed on the field), then drives with your starters. It waits 30 seconds between switches unless a red-zone trip comes up, remembers the setting, and turns off when you pick a game yourself.
 - **Fantasy pop-ups:** when one of your players is in a play, a card pops up with the play and its points. You can turn it off in the Fantasy card.
 - **Call the play:** before each snap, guess run, pass, punt or field goal, and keep score of how many you get right.
 

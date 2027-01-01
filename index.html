@@ -199,6 +199,16 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .zfeed .tx{grid-column:1/-1;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zfeed .fpts{grid-row:1/3;grid-column:2}
 .zempty{font-size:13px;color:var(--muted);grid-column:1/-1}
+.zgame{flex:none;font:inherit;text-align:left;display:grid;gap:1px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:12px;line-height:1.3;cursor:pointer;max-width:260px}
+.zgame b{font-family:var(--display);font-size:15px;letter-spacing:.03em}
+.zgame .s{color:var(--muted)}
+.zgame .who{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zgame .rz{color:#fff;background:#D93A2B;border-radius:4px;padding:0 5px;font-size:10px;font-weight:700;letter-spacing:.06em;margin-left:4px}
+.zgame[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.zgame:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.zmode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.zmode .btn[aria-pressed="true"]{background:#D93A2B;border-color:#D93A2B;color:#fff}
+.livebar[data-state="zone"] .dot{background:#D93A2B;animation:pulse 1s ease-in-out infinite}
 .zhead .tabs button{font-size:13px;padding:4px 10px}
 @keyframes scflash{50%{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}}
 .wcwrap{position:relative}
@@ -245,6 +255,7 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
 @media (max-width:520px){.score{font-size:32px}.tname small{display:none}.chip{width:34px;height:34px;font-size:14px}.board{padding:10px 12px;gap:8px}.mid .dd{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.wpbar i{transition:none}.livebar .dot{animation:none!important}}
+.livebar[data-state="zone"]{border-color:#D93A2B}
 </style>
 
 <div class="wrap">
@@ -288,7 +299,8 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 
   <section class="card ffzone" id="ffzone" aria-label="FF Zone" hidden>
     <div class="zhead"><h2>FF Zone <small id="zSub"></small></h2><div class="zscore" id="zScore"></div></div>
-    <div class="zhead"><div class="zchips" id="zChips" aria-label="Your starters playing now"></div>
+    <div class="zmode"><button class="btn" id="zModeBtn" type="button" aria-pressed="false">Start FF Zone</button><span class="note" id="zModeNote">Jumps between games to follow your players, like RedZone: red-zone trips first, then big moments and drives with your starters.</span></div>
+    <div class="zhead"><div class="zchips" id="zChips" aria-label="Live games with your players"></div>
       <div class="tabs" role="tablist" aria-label="Which plays"><button type="button" role="tab" id="zAll" aria-selected="true">All plays</button><button type="button" role="tab" id="zBig" aria-selected="false">Big plays</button></div></div>
     <ol class="zfeed" id="zFeed" aria-live="off"></ol>
     <div class="row" id="zMoreRow" hidden><button class="btn" id="zMore" type="button">Show more</button></div>
@@ -1121,7 +1133,7 @@ function start(ji){
 }
 
 // ---------- live feed (through the viewer's Composio connector) ----------
-const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIG91dC5hcHBlbmQoeydpZCc6ZVsnaWQnXSwnYSc6dC5nZXQoJ2F3YXknKSwnaCc6dC5nZXQoJ2hvbWUnKSwnYXMnOnNjLmdldCgnYXdheScpLCdocyc6c2MuZ2V0KCdob21lJyksJ2FjJzpjby5nZXQoJ2F3YXknKSwnaGMnOmNvLmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3djJzpwLmdldCgnd2FsbGNsb2NrJywnJyksJ3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
+const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIHNpPWMuZ2V0KCdzaXR1YXRpb24nKSBvciB7fTtpZHM9e3hbJ3RlYW0nXVsnaWQnXTp4Wyd0ZWFtJ11bJ2FiYnJldmlhdGlvbiddIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119CiAgICBvdXQuYXBwZW5kKHsncG9zcyc6aWRzLmdldChzaS5nZXQoJ3Bvc3Nlc3Npb24nKSwnJyksJ3J6Jzpib29sKHNpLmdldCgnaXNSZWRab25lJykpLCdkbic6c2kuZ2V0KCdkb3duJywwKSwnZHMnOnNpLmdldCgnZGlzdGFuY2UnLDApLCdkZCc6c2kuZ2V0KCdzaG9ydERvd25EaXN0YW5jZVRleHQnKSBvciBzaS5nZXQoJ2Rvd25EaXN0YW5jZVRleHQnKSBvciAnJywnaWQnOmVbJ2lkJ10sJ2EnOnQuZ2V0KCdhd2F5JyksJ2gnOnQuZ2V0KCdob21lJyksJ2FzJzpzYy5nZXQoJ2F3YXknKSwnaHMnOnNjLmdldCgnaG9tZScpLCdhYyc6Y28uZ2V0KCdhd2F5JyksJ2hjJzpjby5nZXQoJ2hvbWUnKSwnZGF0ZSc6ZVsnZGF0ZSddLCdzdGF0ZSc6c3RbJ3N0YXRlJ10sJ2RldGFpbCc6c3RbJ3Nob3J0RGV0YWlsJ119KQogIHdrPWQuZ2V0KCd3ZWVrJyx7fSkuZ2V0KCdudW1iZXInKTtzcz1kLmdldCgnc2Vhc29uJyx7fSk7Y2FsPVtdCiAgZm9yIGMgaW4gZC5nZXQoJ2xlYWd1ZXMnLFt7fV0pWzBdLmdldCgnY2FsZW5kYXInLFtdKToKICAgIGlmIGMuZ2V0KCd2YWx1ZScpPT0nMic6Y2FsPVt7J3YnOmludCh4Wyd2YWx1ZSddKSwnbCc6eC5nZXQoJ2xhYmVsJywnJyl9IGZvciB4IGluIGMuZ2V0KCdlbnRyaWVzJyxbXSldCiAgcHJpbnQoanNvbi5kdW1wcyh7J3dlZWsnOndrLCdzZWFzb24nOnNzLmdldCgneWVhcicpLCd0eXBlJzpzcy5nZXQoJ3R5cGUnKSwnd2Vla3MnOmNhbCwnZ2FtZXMnOm91dH0sc2VwYXJhdG9ycz0oJywnLCc6JykpKTtzeXMuZXhpdCgpClNLSVA9eydPZmZpY2lhbCBUaW1lb3V0JywnVGltZW91dCcsJ0VuZCBQZXJpb2QnLCdUd28tbWludXRlIHdhcm5pbmcnLCdFbmQgb2YgSGFsZicsJ0VuZCBvZiBHYW1lJywnRW5kIG9mIFJlZ3VsYXRpb24nfQpjb21wPWRbJ2hlYWRlciddWydjb21wZXRpdGlvbnMnXVswXTt0ZWFtcz17fQpmb3IgYyBpbiBjb21wWydjb21wZXRpdG9ycyddOgogIHQ9Y1sndGVhbSddO3RlYW1zW2NbJ2hvbWVBd2F5J11dPXsnaWQnOnRbJ2lkJ10sJ2FiYnInOnRbJ2FiYnJldmlhdGlvbiddLCduYW1lJzp0WydkaXNwbGF5TmFtZSddLCdzaG9ydCc6dC5nZXQoJ25hbWUnLCcnKSwnY29sb3InOicjJyt0LmdldCgnY29sb3InLCc1NTU1NTUnKSwnc2NvcmUnOmludChjLmdldCgnc2NvcmUnKSBvciAwKX0Kc2lkZT17dGVhbXNbJ2hvbWUnXVsnaWQnXTonaCcsdGVhbXNbJ2F3YXknXVsnaWQnXTonYSd9CndwPXt3WydwbGF5SWQnXTpyb3VuZCh3Wydob21lV2luUGVyY2VudGFnZSddKjEwMCkgZm9yIHcgaW4gZC5nZXQoJ3dpbnByb2JhYmlsaXR5JyxbXSl9CmRyaXZlcz1saXN0KGQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ3ByZXZpb3VzJyxbXSkpO2N1cj1kLmdldCgnZHJpdmVzJyx7fSkuZ2V0KCdjdXJyZW50JykKaWYgY3VyIGFuZCBjdXIuZ2V0KCdpZCcpIG5vdCBpbiBbeFsnaWQnXSBmb3IgeCBpbiBkcml2ZXNdOmRyaXZlcy5hcHBlbmQoY3VyKQpwbGF5cz1bXTtkbD1bXTtsdz01MApmb3IgZGksZHIgaW4gZW51bWVyYXRlKGRyaXZlcyk6CiAgZHQ9c2lkZS5nZXQoZHIuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLCdoJyk7ZGwuYXBwZW5kKHsndCc6ZHQsJ3InOmRyLmdldCgnZGlzcGxheVJlc3VsdCcsJycpLCdkJzpkci5nZXQoJ2Rlc2NyaXB0aW9uJywnJyl9KQogIGZvciBwIGluIGRyLmdldCgncGxheXMnLFtdKToKICAgIHR5PXBbJ3R5cGUnXVsndGV4dCddCiAgICBpZiB0eSBpbiBTS0lQOmNvbnRpbnVlCiAgICBzPXAuZ2V0KCdzdGFydCcse30pO2U9cC5nZXQoJ2VuZCcse30pCiAgICBpZiBwWydpZCddIGluIHdwOmx3PXdwW3BbJ2lkJ11dCiAgICBwbGF5cy5hcHBlbmQoeyd3Yyc6cC5nZXQoJ3dhbGxjbG9jaycsJycpLCdxJzpwWydwZXJpb2QnXVsnbnVtYmVyJ10sJ2MnOnBbJ2Nsb2NrJ11bJ2Rpc3BsYXlWYWx1ZSddLCd0eSc6dHksJ3gnOnBbJ3RleHQnXSwnc3QnOnNpZGUuZ2V0KHMuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLGR0KSwnc3knOnMuZ2V0KCd5YXJkc1RvRW5kem9uZScpLCdkbic6cy5nZXQoJ2Rvd24nLDApLCdkcyc6cy5nZXQoJ2Rpc3RhbmNlJywwKSwnZXQnOnNpZGUuZ2V0KGUuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLGR0KSwnZXknOmUuZ2V0KCd5YXJkc1RvRW5kem9uZScpLCdlZG4nOmUuZ2V0KCdkb3duJywwKSwnZWRzJzplLmdldCgnZGlzdGFuY2UnLDApLCdnJzpwLmdldCgnc3RhdFlhcmRhZ2UnLDApLCdocyc6cC5nZXQoJ2hvbWVTY29yZScsMCksJ2FzJzpwLmdldCgnYXdheVNjb3JlJywwKSwnc2MnOjEgaWYgcC5nZXQoJ3Njb3JpbmdQbGF5JykgZWxzZSAwLCd0byc6MSBpZiBwLmdldCgnaXNUdXJub3ZlcicpIGVsc2UgMCwndyc6bHcsJ2RyJzpkaSwnbyc6ZHR9KQpzdD1jb21wWydzdGF0dXMnXVsndHlwZSddO3N0dD1jb21wWydzdGF0dXMnXQpwcmludChqc29uLmR1bXBzKHsnaWQnOmNvbXBbJ2lkJ10sJ3N0YXR1cyc6c3RbJ3Nob3J0RGV0YWlsJ10gaWYgc3RbJ3N0YXRlJ10hPSdwb3N0JyBlbHNlICdGaW5hbCcsJ2xpdmUnOnN0WydzdGF0ZSddPT0naW4nLCdzdGF0ZSc6c3RbJ3N0YXRlJ10sJ2Nsb2NrJzpzdHQuZ2V0KCdkaXNwbGF5Q2xvY2snKSwncGVyaW9kJzpzdHQuZ2V0KCdwZXJpb2QnKSwnZGF0ZSc6Y29tcFsnZGF0ZSddLCdob21lJzp0ZWFtc1snaG9tZSddLCdhd2F5Jzp0ZWFtc1snYXdheSddLCdkcml2ZXMnOmRsLCdwbGF5cyc6cGxheXN9LHNlcGFyYXRvcnM9KCcsJywnOicpKSkK';
 const SERVER='Composio', TOOL='COMPOSIO_REMOTE_BASH_TOOL', POLL_MS=20000;
 const FATAL=['needs_reauth','server_not_connected','selection_required','not_in_manifest','approval_required','consent_required','blocked_by_policy','not_granted','capability_disabled','capability_removed','server_not_found'];
 let mcp=null, pollT=null, loadToken=0;
@@ -1145,7 +1157,9 @@ async function fetchFeed(mode,id){
 }
 function extractList(d){
   const games=(d.events||[]).map(e=>{const c=e.competitions[0],st=e.status.type,t={},sc={},co={};c.competitors.forEach(x=>{t[x.homeAway]=x.team.abbreviation;sc[x.homeAway]=+(x.score||0);co[x.homeAway]='#'+(x.team.color||'555555')});
-    return {id:e.id,a:t.away,h:t.home,as:sc.away,hs:sc.home,ac:co.away,hc:co.home,date:e.date,state:st.state,detail:st.shortDetail}});
+    const si=c.situation||{},ids={};c.competitors.forEach(x=>ids[x.team.id]=x.team.abbreviation);
+    return {id:e.id,a:t.away,h:t.home,as:sc.away,hs:sc.home,ac:co.away,hc:co.home,date:e.date,state:st.state,detail:st.shortDetail,
+      poss:ids[si.possession]||'',rz:!!si.isRedZone,dn:si.down||0,ds:si.distance||0,dd:si.shortDownDistanceText||si.downDistanceText||''}});
   let weeks=[];
   ((d.leagues||[{}])[0].calendar||[]).forEach(c=>{if(c.value==='2')weeks=(c.entries||[]).map(x=>({v:+x.value,l:x.label||''}))});
   return {week:(d.week||{}).number,season:(d.season||{}).year,type:(d.season||{}).type,weeks,games};
@@ -1209,6 +1223,8 @@ let curWeek=null, shownWeek=null;
 // Auto mode: the page picks the game for you (a live one if any, else the latest final) and jumps to the next game that kicks off.
 // Picking a game or week yourself turns it off; "Follow live games" turns it back on.
 let autoMode=true, nextKick='';
+let zoneMode=false, zoneReason='', zoneSwitchAt=0, zoneFresh={}, zoneLoading=false;
+function liveStatus(){if(zoneMode)setLive('zone',`FF Zone \u00b7 ${G.away.abbr} @ ${G.home.abbr} \u00b7 ${zoneReason||'following your players'} \u00b7 updated ${clock()}`,true,'Stop FF Zone');else setLive('ok',`Live \u00b7 updated ${clock()}`,false)}
 // week omitted = whatever week the NFL feed says is current, so the page rolls over on its own
 async function goLive(week){
   $('liveBtn').disabled=true;
@@ -1235,6 +1251,7 @@ async function goLive(week){
     const nextUp=list.filter(g=>g.state==='pre').sort((a,b)=>a.date<b.date?-1:1)[0];
     nextKick=nextUp?` Next kickoff: ${nextUp.a} @ ${nextUp.h}, ${new Date(nextUp.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:'';
     const lastFinal=list.filter(g=>g.state==='post').sort((a,b)=>a.date<b.date?1:-1)[0];
+    if(zoneMode){zoneDecide();return}
     if(liveNow.length){gp.value='r:'+liveNow[0].id;loadRemote(liveNow[0].id)}
     else if(autoMode&&lastFinal&&!week){gp.value='r:'+lastFinal.id;loadRemote(lastFinal.id)}
     else setLive('idle',`Week ${shownWeek||''} loaded. No games are in progress right now.${nextKick} Finished games are in the Game list.`,true,autoMode?'Refresh list':'Follow live games');
@@ -1317,6 +1334,7 @@ async function fanRefresh(first){
     FAN.me=side(mine,mm);FAN.opp=oppRoster?side(oppRoster,om):null;FAN.hasMatch=!!mm;FAN.updated=new Date();
     renderFantasy();renderScores();if(G&&S)renderFeed();
     zoneRefresh();
+    if(first)zoneRestore();
   }catch(e){
     if(first){FAN=null;renderFanForm('Could not load your league from Sleeper. Try again in a moment.',true)}
     else{const b=$('fanBody');const old=b.querySelector('.fmsg.err');if(old)old.remove();b.appendChild(fanMsg('Could not refresh from Sleeper. Showing the last numbers.',true))}
@@ -1430,7 +1448,7 @@ async function zoneRefresh(){
   }finally{zoneBusy=false}
   renderZone(true);
   const anyLive=zoneList().some(g=>g.state==='in');
-  zoneTimer=setTimeout(()=>{if(!document.hidden)zoneRefresh();else zoneTimer=setTimeout(zoneRefresh,5000)},anyLive?45000:5*60000);
+  zoneTimer=setTimeout(()=>{if(!document.hidden)zoneRefresh();else zoneTimer=setTimeout(zoneRefresh,5000)},anyLive?(zoneMode?20000:45000):5*60000);
 }
 function zoneEvents(){
   const ev=[];
@@ -1445,7 +1463,7 @@ function zoneEvents(){
 }
 function openZoneEvent(e){
   if(e.cur){replayPlay(e.i);$('field').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
-  autoMode=false;gp.value='r:'+e.gid;loadRemote(e.gid);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  if(zoneMode)setZoneMode(false);autoMode=false;gp.value='r:'+e.gid;loadRemote(e.gid);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 }
 function renderZone(fromRefresh){
   const box=$('ffzone');if(!box)return;
@@ -1457,8 +1475,14 @@ function renderZone(fromRefresh){
   $('zSub').textContent=`${FAN.leagueName} \u00b7 Week ${FAN.week}`;
   // starters who are playing right now
   const ch=$('zChips');ch.innerHTML='';
-  me.starters.forEach(id=>{const p=fp(id);if(!p)return;const g=gameFor(p.t);if(!g||g.state!=='in')return;
-    const c=fanEl('div','zchip live');c.append(fanEl('b',null,p.n),fanEl('span','p',(+(me.pp[id]||0)).toFixed(2)+' pts'),fanEl('span','s',`${g.a} ${g.as}-${g.hs} ${g.h} \u00b7 ${g.detail}`));ch.appendChild(c)});
+  (scoreList||[]).filter(g=>g.state==='in').forEach(g=>{const mine=[...startersOn(g.a),...startersOn(g.h)];if(!mine.length)return;
+    const c=fanEl('button','zgame');c.type='button';
+    const t=fanEl('b',null,`${g.a} ${g.as}-${g.hs} ${g.h}`);
+    const st=fanEl('span','s',g.detail+(g.poss?` \u00b7 ${g.poss} ball`:''));if(g.rz&&g.poss){const r=fanEl('span','rz','RED ZONE');st.appendChild(r)}
+    c.append(t,st,fanEl('span','who',lastNames(mine)));
+    if(G&&G.remote&&G.id===g.id)c.setAttribute('aria-current','true');
+    c.setAttribute('aria-label',`${g.a} ${g.as}, ${g.h} ${g.hs}, ${g.detail}${g.poss?', '+g.poss+' ball':''}${g.rz?', in the red zone':''}. Your starters: ${lastNames(mine)}. Open this game`);
+    c.onclick=()=>{if(zoneMode)setZoneMode(false);autoMode=false;gp.value='r:'+g.id;loadRemote(g.id)};ch.appendChild(c)});
   ch.hidden=!ch.children.length;
   // feed
   const isBig=e=>(e.p.sc&&/TOUCHDOWN|field goal is GOOD/i.test(e.p.x))||e.u.r.fl||e.u.r.int||Math.abs(e.u.pts)>=5;
@@ -1485,9 +1509,51 @@ function renderZone(fromRefresh){
   $('zMoreRow').hidden=ev.length<=zoneShow;
   // pop-ups for new plays from other games (the game on screen pops up as its plays are shown)
   if(fromRefresh){
-    if(zoneSeen){all.filter(e=>!e.cur&&!zoneSeen.has(e.key)).slice(0,3).reverse().forEach(e=>fanPopup(e.u,e.p,`${e.away} @ ${e.home}`,()=>openZoneEvent(e)))}
+    if(zoneSeen){const nw=all.filter(e=>!e.cur&&!zoneSeen.has(e.key));
+      nw.slice(0,3).reverse().forEach(e=>fanPopup(e.u,e.p,`${e.away} @ ${e.home}`,()=>openZoneEvent(e)));
+      nw.slice().reverse().forEach(e=>{if(e.u.o.role==='Your starter'&&(Math.abs(e.u.pts)>=1||e.u.r.fl||e.u.r.int))zoneFresh[e.gid]={t:Date.now(),e}});
+      if(nw.length)setTimeout(zoneDecide,0)}
     zoneSeen=new Set(all.map(e=>e.key));
   } else if(zoneSeen)all.forEach(e=>{if(e.cur)zoneSeen.add(e.key)});
+}
+// ---------- FF Zone mode: swap between games like RedZone ----------
+function startersOn(team){return FAN&&FAN.me?FAN.me.starters.map(fp).filter(p=>p&&p.t===team):[]}
+function lastNames(ps){return ps.map(p=>p.l||p.n).join(', ')}
+function zoneScore(g,curId){
+  const mine=[...startersOn(g.a),...startersOn(g.h)];if(g.state!=='in'||!mine.length)return {v:0};
+  const off=g.poss?startersOn(g.poss):[];
+  const fr=zoneFresh[g.id];const recent=g.id!==curId&&fr&&Date.now()-fr.t<120000;
+  if(g.rz&&off.length)return {v:100+5*off.length+(g.dd&&/goal/i.test(g.dd)?5:0),why:`${g.poss} in the red zone${g.dd?' ('+g.dd+')':''} \u00b7 ${lastNames(off)}`};
+  if(recent)return {v:70,why:`${fr.e.u.o.p.n}: ${fr.e.u.what}`,ev:fr.e};
+  if(off.length)return {v:30+off.length,why:`${g.poss} has the ball \u00b7 ${lastNames(off)}`};
+  return {v:10,why:`your players are on the field \u00b7 ${lastNames(mine)}`};
+}
+async function zoneDecide(){
+  if(!zoneMode||zoneLoading||!FAN||!FAN.me)return;
+  const curId=G&&G.remote?G.id:null;
+  const live=(scoreList||[]).filter(g=>g.state==='in').map(g=>({g,...zoneScore(g,curId)})).filter(x=>x.v>0);
+  const cur=live.find(x=>x.g.id===curId);
+  if(cur){const fr=zoneFresh[curId];zoneReason=cur.v<100&&fr&&Date.now()-fr.t<120000?`${fr.e.u.o.p.n}: ${fr.e.u.what}`:cur.why}
+  if(!live.length){if(!cur)setLive('zone','FF Zone \u00b7 none of your starters are playing right now. It jumps in as soon as one is.',true,'Stop FF Zone');return}
+  live.sort((a,b)=>b.v-a.v);
+  const best=live[0], curV=cur?cur.v+20:0;
+  const dwellDone=Date.now()-zoneSwitchAt>30000;
+  if(best.g.id===curId){if(G.live)liveStatus();return}
+  if(cur&&!(best.v>=curV+15&&(dwellDone||(best.v>=100&&cur.v<100)))){if(G.live)liveStatus();return}
+  zoneLoading=true;zoneSwitchAt=Date.now();zoneReason=best.why;
+  try{
+    gp.value='r:'+best.g.id;await loadRemote(best.g.id);
+    if(best.ev&&G&&G.id===best.g.id){const k=G.plays.findIndex(p=>p.x===best.ev.p.x&&p.q===best.ev.p.q&&p.c===best.ev.p.c);if(k>=0)setTimeout(()=>replayPlay(k),600)}
+  }finally{zoneLoading=false}
+}
+function zoneRestore(){if(zoneMode||!direct||!FAN||!FAN.me)return;let pref=null;try{pref=localStorage.getItem('dt.zoneMode')}catch(e){}if(pref==='on')setZoneMode(true)}
+function setZoneMode(on){
+  zoneMode=on;try{localStorage.setItem('dt.zoneMode',on?'on':'off')}catch(e){}
+  const b=$('zModeBtn');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Stop FF Zone':'Start FF Zone';
+  $('zModeNote').textContent=on?'On: the page follows your players from game to game. Picking a game yourself turns it off.':'Jumps between games to follow your players, like RedZone: red-zone trips first, then big moments and drives with your starters.';
+  if(on){autoMode=false;zoneSwitchAt=0;refreshScores(true).then(()=>{zoneRefresh();zoneDecide()})}
+  else if(G&&G.remote&&G.live)setLive('ok',`Live \u00b7 updated ${clock()}`,true,'Follow live games');
+  else setLive('idle','FF Zone is off.',true,'Follow live games');
 }
 function fantasyCount(a,h){if(!FAN||!FAN.me)return 0;return FAN.me.starters.filter(id=>{const p=fp(id);return p&&(p.t===a||p.t===h)}).length}
 function gameFor(team){return (scoreList||[]).find(g=>g.a===team||g.h===team)}
@@ -1537,7 +1603,7 @@ function renderFantasy(){
   if(bench.length){const d=document.createElement('details');d.append(fanEl('summary',null,`Bench (${bench.length})`),list(bench));b.appendChild(d)}
   if(op){const d=document.createElement('details');d.append(fanEl('summary',null,`Opponent starters: ${op.name}`),list(op.starters,slots));b.appendChild(d)}
   const row=fanEl('div','row');const rf=fanEl('button','btn','Refresh');rf.type='button';rf.onclick=()=>fanRefresh();
-  const ch=fanEl('button','btn','Disconnect');ch.type='button';ch.onclick=()=>{clearTimeout(fanTimer);clearTimeout(zoneTimer);zoneSeen=null;FAN=null;renderZone();fanSave();try{localStorage.removeItem(FPK)}catch(e){}fanIdxKey='';renderFanForm();renderScores();if(G)renderFeed()};
+  const ch=fanEl('button','btn','Disconnect');ch.type='button';ch.onclick=()=>{if(zoneMode)setZoneMode(false);clearTimeout(fanTimer);clearTimeout(zoneTimer);zoneSeen=null;FAN=null;renderZone();fanSave();try{localStorage.removeItem(FPK)}catch(e){}fanIdxKey='';renderFanForm();renderScores();if(G)renderFeed()};
   row.append(rf,ch);b.appendChild(row);
   const tg=fanEl('label','tog');const cb=document.createElement('input');cb.type='checkbox';cb.checked=fanToastsOn();
   cb.onchange=()=>{try{localStorage.setItem('dt.fanToasts',cb.checked?'on':'off')}catch(e){}if(!cb.checked)$('toasts').innerHTML=''};
@@ -1565,7 +1631,7 @@ function renderScores(list){
     if(G&&G.remote&&G.id===g.id)b.setAttribute('aria-current','true');
     const prev=scoreMem[g.id];if(prev!=null&&prev!==g.as+g.hs)b.classList.add('flash');scoreMem[g.id]=g.as+g.hs;
     const mineN=fantasyCount(g.a,g.h);if(mineN){b.classList.add('mine');fan.textContent=mineN+' yours';b.setAttribute('aria-label',b.getAttribute('aria-label')+`. ${mineN} of your fantasy starters ${mineN===1?'plays':'play'} in this game`)}
-    b.onclick=()=>{if(pre)return;autoMode=false;gp.value='r:'+g.id;loadRemote(g.id)};
+    b.onclick=()=>{if(pre)return;if(zoneMode)setZoneMode(false);autoMode=false;gp.value='r:'+g.id;loadRemote(g.id)};
     li.appendChild(b);ul.appendChild(li);
   });
   nav.hidden=false;
@@ -1576,9 +1642,11 @@ async function refreshScores(force){
   if(!(mcp||direct)||document.hidden)return;
   if(!force&&!direct&&(scoreTick++%2))return;
   try{const res=await remote('list');const games=res.games||[];renderScores(games);
-    if(autoMode&&!(G&&G.remote&&G.live)&&games.some(g=>g.state==='in'))goLive()}catch(e){}
+    if(zoneMode)zoneDecide();
+    else if(autoMode&&!(G&&G.remote&&G.live)&&games.some(g=>g.state==='in'))goLive()}catch(e){}
 }
 setInterval(refreshScores,30000);
+setInterval(()=>{if(zoneMode)refreshScores(true)},15000);
 setInterval(()=>{if((mcp||direct)&&curWeek&&shownWeek===curWeek&&!(G&&G.remote&&G.live)&&!document.hidden)goLive()},15*60*1000);
 async function loadRemote(id){
   stopPoll();clearFlow();
@@ -1588,7 +1656,7 @@ async function loadRemote(id){
     const g=await remote('game',id);
     if(tok!==loadToken)return;
     g.remote=true;showGame(g);renderScores();if(FAN&&FAN.me){zoneGames[g.id]=g;renderZone()}
-    if(g.live){setLive('ok',`Live · updated ${clock()}`,false);schedulePoll()}
+    if(g.live){liveStatus();schedulePoll()}
     else if(autoMode)setLive('idle',`No game is on right now, so this is the latest final. The page switches to the next game as soon as it kicks off.${nextKick}`,false);
     else setLive('idle',g.state==='post'?'Final. Loaded from the live feed.':'This game has not started yet.',true,'Follow live games');
   }catch(e){if(tok===loadToken)setLive('err',liveMsg(e),true,'Try again')}
@@ -1605,7 +1673,7 @@ async function poll(){
     const g=await remote('game',id);
     if(tok!==loadToken||!G||G.id!==id)return;
     mergeLive(g);
-    setLive(G.live?'ok':'idle',G.live?`Live · updated ${clock()}`:'Final. The game is over.',!G.live,'Refresh list');
+    if(G.live)liveStatus();else if(zoneMode)setLive('zone','FF Zone \u00b7 this game just ended. Looking for your next players\u2026',true,'Stop FF Zone');else setLive('idle','Final. The game is over.',true,'Refresh list');
   }catch(e){
     fatal=FATAL.includes(e&&e.code);
     setLive('err',liveMsg(e),fatal,'Resume live');
@@ -1632,15 +1700,17 @@ const ogSaved=$('ogSaved');
 GAMES.forEach(g=>{const o=document.createElement('option');o.value=g.id;
   const day=new Date(g.date).toLocaleDateString(undefined,{weekday:'short'});
   o.textContent=`Wk ${g.wk} · ${g.away.abbr} @ ${g.home.abbr} · ${g.live?'saved at halftime':day}`;ogSaved.appendChild(o)});
-gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);renderScores();if(mcp||direct)setLive('idle','Showing a saved game. Auto mode is off while you pick games yourself.',true,'Follow live games')}};
+gp.onchange=()=>{if(zoneMode)setZoneMode(false);autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemote(v.slice(2));else{stopPoll();loadToken++;loadGame(v);renderScores();if(mcp||direct)setLive('idle','Showing a saved game. Auto mode is off while you pick games yourself.',true,'Follow live games')}};
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
+$('zModeBtn').onclick=()=>setZoneMode(!zoneMode);
 $('zMore').onclick=()=>{zoneShow+=12;renderZone()};
 $('zAll').onclick=()=>{zoneBigOnly=false;zoneShow=6;renderZone()};$('zBig').onclick=()=>{zoneBigOnly=true;zoneShow=6;renderZone()};
 $('ptabA').onclick=()=>setPTeam('a');$('ptabH').onclick=()=>setPTeam('h');
 $('liveBtn').onclick=()=>{const t=$('liveBtn').textContent,v=gp.value;
-  if(t==='Follow live games'||t==='Go live'){autoMode=true;goLive();return}
+  if(t==='Stop FF Zone'){setZoneMode(false);return}
+  if(t==='Follow live games'||t==='Go live'){if(zoneMode)setZoneMode(false);autoMode=true;goLive();return}
   if(v.startsWith('r:')&&t!=='Refresh list')loadRemote(v.slice(2));else goLive(shownWeek&&shownWeek!==curWeek?shownWeek:undefined)};
 $('weekPick').onchange=()=>{const w=+$('weekPick').value;if(w!==curWeek)autoMode=false;goLive(w===curWeek?undefined:w)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(pollT&&G&&G.remote&&G.live){stopPoll();poll()}refreshScores(true)});
@@ -1649,7 +1719,7 @@ loadGame(GAMES[0].id);
 (async()=>{
   // Try the feed straight from the browser first; inside a claude.ai artifact this is blocked and we fall back to Composio
   try{await fetchFeed('list');direct=true}catch(e){direct=false}
-  if(direct){goLive();return}
+  if(direct){goLive();zoneRestore();return}
   const c=window.claude;
   if(!c||typeof c.use!=='function'){setLive('off','Live mode works when this page is opened on claude.ai. Showing saved recent games.',false);return}
   try{mcp=await c.use('mcp')}catch(e){mcp=null}

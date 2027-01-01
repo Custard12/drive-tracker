@@ -152,6 +152,54 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .fan .row{display:flex;gap:8px;flex-wrap:wrap}
 .feed li.fan-row button{box-shadow:inset 3px 0 0 var(--accent)}
 .tagm.fan{background:var(--accent);color:var(--accent-ink)}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px;width:min(340px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:tin .25s ease-out}
+.toast .go{font:inherit;text-align:left;background:none;border:0;color:inherit;padding:10px 4px 10px 12px;cursor:pointer;display:grid;gap:2px;min-width:0}
+.toast .x{font:inherit;font-size:18px;line-height:1;background:none;border:0;color:var(--muted);padding:8px 10px;cursor:pointer;align-self:start}
+.toast .go:focus-visible,.toast .x:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+.toast .k{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toast .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.toast .nm{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpts{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fpts.up{color:var(--good)}.fpts.down{color:var(--bad)}.fpts.zero{color:var(--muted)}
+.toast .wt{font-size:13px}
+.toast .tx{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.fupd{list-style:none;margin:0;padding:0}
+.fupd li button{font:inherit;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:6px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;cursor:pointer}
+.fupd li:last-child button{border-bottom:0}
+.fupd li button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fupd .w{font-size:13px;min-width:0}
+.fupd .w b{font-weight:600}
+.fupd .w span{display:block;font-size:11px;color:var(--muted)}
+.fupd .fpts{font-size:16px}
+.fan .tog{display:flex;gap:8px;align-items:center;font-size:13px}
+.fan .tog input{width:16px;height:16px;accent-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}
+.ffzone{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.zhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.zscore{display:flex;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);min-width:0}
+.zscore b{font-family:var(--display);font-size:22px;color:var(--ink)}
+.zscore b.lead{color:var(--good)}
+.zchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.zchip{flex:none;display:grid;gap:0;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.3;background:var(--bg)}
+.zchip b{font-size:13px}
+.zchip .p{font-family:var(--display);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.zchip .s{color:var(--muted)}
+.zchip.live .s{color:#D93A2B;font-weight:600}
+.zfeed{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.zfeed li button{font:inherit;width:100%;height:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;cursor:pointer}
+.zfeed li button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.zfeed li.big button{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.zfeed .top{font-size:11px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.zfeed .top .lv{color:#D93A2B;font-weight:700;letter-spacing:.05em}
+.zfeed .top .rl{font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}
+.zfeed .wh{font-size:14px;min-width:0}
+.zfeed .wh b{font-weight:700}
+.zfeed .tx{grid-column:1/-1;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zfeed .fpts{grid-row:1/3;grid-column:2}
+.zempty{font-size:13px;color:var(--muted);grid-column:1/-1}
+.zhead .tabs button{font-size:13px;padding:4px 10px}
 @keyframes scflash{50%{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}}
 .wcwrap{position:relative}
 #wc{display:block;width:100%;height:180px;touch-action:pan-y}
@@ -238,6 +286,15 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
     </div>
   </section>
 
+  <section class="card ffzone" id="ffzone" aria-label="FF Zone" hidden>
+    <div class="zhead"><h2>FF Zone <small id="zSub"></small></h2><div class="zscore" id="zScore"></div></div>
+    <div class="zhead"><div class="zchips" id="zChips" aria-label="Your starters playing now"></div>
+      <div class="tabs" role="tablist" aria-label="Which plays"><button type="button" role="tab" id="zAll" aria-selected="true">All plays</button><button type="button" role="tab" id="zBig" aria-selected="false">Big plays</button></div></div>
+    <ol class="zfeed" id="zFeed" aria-live="off"></ol>
+    <div class="row" id="zMoreRow" hidden><button class="btn" id="zMore" type="button">Show more</button></div>
+    <div class="note">Every play your players are in, from every game this week, newest first. For the game you're watching, only plays already shown appear here, so replays stay spoiler-free. Tap a play to open it.</div>
+  </section>
+
   <div class="main">
     <div class="col">
       <section class="card fieldcard" aria-label="Animated field">
@@ -315,6 +372,7 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
     </div>
     <div class="pgrid" id="pgrid"></div>
   </section>
+  <div class="toasts" id="toasts" aria-live="polite" aria-label="Fantasy updates"></div>
   <p class="foot">Plays, scores and win chances come from ESPN’s public play-by-play feed. Live games are fetched every 20 seconds; the saved games were captured Dec 4, 2026. Ball paths are drawn from each play's description (direction, depth and yards gained), not from player tracking data. The field is always drawn with the home team driving left to right.</p>
 </div>
 
@@ -360,7 +418,7 @@ function shortText(x){
   let t=x.replace(/\*\*.*$/,'').replace(/\S+ reported in as eligible\.?\s*/gi,'').replace(/^.*?The play was REVERSED\.\s*/i,'').replace(/^\s*\([^)]*\)\s*/,'').replace(/\s*\([^)]*\)/g,'').replace(/\s*\[[^\]]*\]/g,'');
   t=t.replace(/,\s*Center-.*$/,'').replace(/\s+/g,' ').trim();
   const m=t.match(/^(.*?TOUCHDOWN)/);if(m)return m[1];
-  const i=t.indexOf('. ');return i>0?t.slice(0,i):t.replace(/\.$/,'');
+  const cut=t.search(/(?<!\b(?:St|Jr|Sr|[A-Z]))\. /);return cut>0?t.slice(0,cut):t.replace(/\.$/,'');
 }
 function geometry(p){
   const k=cat(p), st=p.st, d=dirOf(st), s=absOf(st,p.sy);
@@ -642,7 +700,7 @@ function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
   renderGameStats();
   renderPlayerStats();
-  if(FAN&&FAN.me)renderFantasy();
+  if(FAN&&FAN.me){renderFantasy();renderZone()}
 }
 // ---------- game stats (from plays already shown, so replays never spoil) ----------
 function statName(s){return s.replace(/^\s*(\([^)]*\)\s*)+/,'').replace(/\S+ reported in as eligible\.?\s*/gi,'').trim()}
@@ -703,12 +761,12 @@ function computeStats(upto){
 
 // ---------- every player's stats (same rule: only plays already shown) ----------
 const NM="([A-Z][\\w'.-]*(?: [A-Z][a-z][\\w'-]*)?)";
-function computePlayers(upto){
+function computePlayers(upto,from=0){
   const P={};
-  const pl=(team,name)=>{name=name.trim().replace(/\.$/,'');const k=team+'|'+name;return P[k]||(P[k]={team,name,comp:0,att:0,py:0,ptd:0,int:0,sk:0,car:0,ry:0,rtd:0,rlng:null,tgt:0,rec:0,recy:0,rectd:0,reclng:null,tkl:0,sack:0,dint:0,ff:0,fgm:0,fga:0,fglng:0,xpm:0,xpa:0,punts:0,puy:0,pulng:0,ret:0,rety:0,retlng:null,rettd:0})};
+  const pl=(team,name)=>{name=name.trim().replace(/\.$/,'');const k=team+'|'+name;return P[k]||(P[k]={team,name,comp:0,att:0,py:0,ptd:0,int:0,sk:0,car:0,ry:0,rtd:0,rlng:null,tgt:0,rec:0,recy:0,rectd:0,reclng:null,tkl:0,sack:0,dint:0,ff:0,fgm:0,fga:0,fglng:0,xpm:0,xpa:0,punts:0,puy:0,pulng:0,ret:0,rety:0,retlng:null,rettd:0,fl:0})};
   const lng=(a,v)=>a==null||v>a?v:a;
   const rx=(s,re)=>{const m=s.match(re);return m?m[1]:null};
-  for(let i=0;i<upto;i++){
+  for(let i=from;i<upto;i++){
     const p=G.plays[i],k=cat(p),t=p.st,x=statName(p.x);
     if(!T2ok(t))continue;
     if(/no play/i.test(x))continue;
@@ -728,15 +786,16 @@ function computePlayers(upto){
     const xp=x.match(/ ([A-Z][\w'.-]*) extra point is (GOOD|No Good)/i);
     if(xp){const r=pl(p.to?d:t,xp[1]);r.xpa++;if(!/no good/i.test(xp[2]))r.xpm++}
     const ff=rx(x,/FUMBLES \(([^)]+)\)/);if(ff)pl(d,ff).ff++;
+    const lost=p.to&&/FUMBLES/.test(x)&&!/INTERCEPTED/i.test(x);
     let kk=k;
     if(p.ty==='Penalty'){kk=/ pass |sacked|scrambles/.test(x)?'pass':/ (left|right|up the middle) /.test(x)?'run':null;if(!kk||p.dn===0)continue}
     else if(!(k==='run'||k==='pass')||p.dn===0)continue;
     if(kk==='pass'){
-      if(/sacked/.test(x)){const q=rx(x,/^(.+?) sacked/);if(q)pl(t,q).sk++;
+      if(/sacked/.test(x)){const q=rx(x,/^(.+?) sacked/);if(q){pl(t,q).sk++;if(lost)pl(t,q).fl++}
         const by=rx(x,/sacked at [A-Z]+ -?\d+ for -?\d+ yards? \(([^)]+)\)/)||rx(x,/sacked [^(]*\(([^)]+)\)/);
         if(by){const ns=by.split(/[;,]/);ns.forEach(n=>pl(d,n).sack+=1/ns.length)}
         continue}
-      if(/scrambles/.test(x)){const q=rx(x,/^(.+?) scrambles/);if(q){const r=pl(t,q),v=yds();r.car++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
+      if(/scrambles/.test(x)){const q=rx(x,/^(.+?) scrambles/);if(q){const r=pl(t,q),v=yds();r.car++;if(lost)r.fl++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
         if(tk)tk[1].split(/[;,]/).forEach(n=>pl(d,n).tkl++);continue}
       const qb=rx(x,/^(.+?) pass /);const q=qb?pl(t,qb):null;
       const tg=rx(x,new RegExp(' (?:to|intended for) '+NM));
@@ -746,10 +805,10 @@ function computePlayers(upto){
         if(tk)tk[1].split(/[;,]/).forEach(n=>pl(tkTeam,n).tkl++);continue}
       if(/incomplete|spiked/i.test(x))continue;
       const v=yds();if(q){q.comp++;q.py+=v;if(td)q.ptd++}
-      if(tg){const r=pl(t,tg);r.rec++;r.recy+=v;r.reclng=lng(r.reclng,v);if(td)r.rectd++}
+      if(tg){const r=pl(t,tg);if(lost)r.fl++;r.rec++;r.recy+=v;r.reclng=lng(r.reclng,v);if(td)r.rectd++}
     } else {
       const rn=rx(x,/^(.+?) (?:left|right|up the middle|to |kneels|for |rushed|FUMBLES)/);
-      if(rn){const r=pl(t,rn),v=yds();r.car++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
+      if(rn){const r=pl(t,rn),v=yds();r.car++;if(lost)r.fl++;r.ry+=v;r.rlng=lng(r.rlng,v);if(td)r.rtd++}
     }
     if(tk)tk[1].split(/[;,]/).forEach(n=>pl(tkTeam,n).tkl++);
   }
@@ -979,6 +1038,7 @@ function award(ans,pick,who){if(!pick)return 0;if(pick===ans){who.streak++;retur
 function commit(p){
   S.i++;
   renderBoard();renderFeed();renderStats();
+  fanToast(S.i-1);
 }
 function snap(){
   if(S.phase!=='predict')return;
@@ -1061,7 +1121,7 @@ function start(ji){
 }
 
 // ---------- live feed (through the viewer's Composio connector) ----------
-const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIG91dC5hcHBlbmQoeydpZCc6ZVsnaWQnXSwnYSc6dC5nZXQoJ2F3YXknKSwnaCc6dC5nZXQoJ2hvbWUnKSwnYXMnOnNjLmdldCgnYXdheScpLCdocyc6c2MuZ2V0KCdob21lJyksJ2FjJzpjby5nZXQoJ2F3YXknKSwnaGMnOmNvLmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
+const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIG91dC5hcHBlbmQoeydpZCc6ZVsnaWQnXSwnYSc6dC5nZXQoJ2F3YXknKSwnaCc6dC5nZXQoJ2hvbWUnKSwnYXMnOnNjLmdldCgnYXdheScpLCdocyc6c2MuZ2V0KCdob21lJyksJ2FjJzpjby5nZXQoJ2F3YXknKSwnaGMnOmNvLmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3djJzpwLmdldCgnd2FsbGNsb2NrJywnJyksJ3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
 const SERVER='Composio', TOOL='COMPOSIO_REMOTE_BASH_TOOL', POLL_MS=20000;
 const FATAL=['needs_reauth','server_not_connected','selection_required','not_in_manifest','approval_required','consent_required','blocked_by_policy','not_granted','capability_disabled','capability_removed','server_not_found'];
 let mcp=null, pollT=null, loadToken=0;
@@ -1106,7 +1166,7 @@ function extractGame(d){
       const s=p.start||{},e=p.end||{};if(p.id in wp)lw=wp[p.id];
       plays.push({q:p.period.number,c:p.clock.displayValue,ty,x:p.text||'',st:side[(s.team||{}).id]||dt,sy:s.yardsToEndzone??null,dn:s.down||0,ds:s.distance||0,
         et:side[(e.team||{}).id]||dt,ey:e.yardsToEndzone??null,edn:e.down||0,eds:e.distance||0,g:p.statYardage||0,hs:p.homeScore||0,as:p.awayScore||0,
-        sc:p.scoringPlay?1:0,to:p.isTurnover?1:0,w:lw,dr:di,o:dt});
+        sc:p.scoringPlay?1:0,to:p.isTurnover?1:0,w:lw,dr:di,o:dt,wc:p.wallclock||''});
     });
   });
   const st=comp.status.type;
@@ -1216,7 +1276,7 @@ async function fanConnect(user,leagueId,rosterId){
     let lg=leagues.find(l=>l.league_id===leagueId);
     if(!lg&&leagues.length===1)lg=leagues[0];
     if(!lg){fanBusy=false;renderLeaguePick(u,leagues);return}
-    FAN={user:u.username||user,uid:u.user_id,display:u.display_name||user,league:lg.league_id,leagueName:lg.name,season,week:st.week||st.display_week,seasonType:st.season_type,rosterPos:lg.roster_positions||[],players:{}};
+    FAN={user:u.username||user,uid:u.user_id,display:u.display_name||user,league:lg.league_id,leagueName:lg.name,season,week:st.week||st.display_week,seasonType:st.season_type,rosterPos:lg.roster_positions||[],scoring:lg.scoring_settings||null,players:{}};
     fanSave();
     await fanRefresh(true);
   }catch(e){FAN=null;renderFanForm(window.claude?'Fantasy sync works on the github.io version of this page, where the browser can reach Sleeper directly.':'Could not reach Sleeper. Check your connection and try again.',true)}
@@ -1256,6 +1316,7 @@ async function fanRefresh(first){
     FAN.players=await fanPlayers(ids);
     FAN.me=side(mine,mm);FAN.opp=oppRoster?side(oppRoster,om):null;FAN.hasMatch=!!mm;FAN.updated=new Date();
     renderFantasy();renderScores();if(G&&S)renderFeed();
+    zoneRefresh();
   }catch(e){
     if(first){FAN=null;renderFanForm('Could not load your league from Sleeper. Try again in a moment.',true)}
     else{const b=$('fanBody');const old=b.querySelector('.fmsg.err');if(old)old.remove();b.appendChild(fanMsg('Could not refresh from Sleeper. Showing the last numbers.',true))}
@@ -1289,6 +1350,145 @@ function fantasyInPlay(p){
   const roles=[];idx.forEach(o=>{if(names.some(n=>sameGuy(o.p,n))&&!roles.includes(o.role))roles.push(o.role)});
   return roles;
 }
+// ---- per-play updates for players you own ----
+const FAN_DEFAULT={pass_yd:.04,pass_td:4,pass_int:-2,rush_yd:.1,rush_td:6,rec:1,rec_yd:.1,rec_td:6,fum_lost:-2,st_td:6,xpm:1,xpmiss:-1,fgmiss:-1,fgm_0_19:3,fgm_20_29:3,fgm_30_39:3,fgm_40_49:4,fgm_50_59:5,fgm_60p:5};
+function fanPts(r,pos){const sc=(FAN&&FAN.scoring)||FAN_DEFAULT,g=k=>+(sc[k]||0);
+  let v=r.py*g('pass_yd')+r.ptd*g('pass_td')+r.int*g('pass_int')+r.ry*g('rush_yd')+r.rtd*g('rush_td')+r.rec*g('rec')+r.recy*g('rec_yd')+r.rectd*g('rec_td')
+    +r.fl*g('fum_lost')+r.rettd*g('st_td')+r.xpm*g('xpm')+(r.xpa-r.xpm)*g('xpmiss')+(r.fga-r.fgm)*g('fgmiss');
+  if(pos==='TE')v+=r.rec*g('bonus_rec_te');if(pos==='RB')v+=r.rec*g('bonus_rec_rb');if(pos==='WR')v+=r.rec*g('bonus_rec_wr');
+  if(r.fgm){const d=r.fglng;v+=r.fgm*g(d<20?'fgm_0_19':d<30?'fgm_20_29':d<40?'fgm_30_39':d<50?'fgm_40_49':d<60?'fgm_50_59':'fgm_60p')}
+  return Math.round(v*100)/100}
+function fanWhat(r){const w=[];
+  if(r.sk)w.push('Sacked');else if(r.int)w.push('Threw an interception');else if(r.comp)w.push(`Completion, ${r.py} yds`+(r.ptd?', TD':''));else if(r.att)w.push('Incomplete pass');
+  if(r.car)w.push(`Run, ${r.ry} yds`+(r.rtd?', TD':''));
+  if(r.rec)w.push(`Catch, ${r.recy} yds`+(r.rectd?', TD':''));else if(r.tgt)w.push('Targeted, incomplete');
+  if(r.fga)w.push(r.fgm?`${r.fglng}-yd field goal`:'Missed field goal');if(r.xpa)w.push(r.xpm?'Extra point':'Missed extra point');
+  if(r.ret)w.push(`Return, ${r.rety} yds`+(r.rettd?', TD':''));if(r.fl)w.push('Fumble lost');
+  return w.join(' \u00b7 ')}
+const fanPlayMemo=new Map();
+function fanPlayInfo(i){
+  if(!FAN||!FAN.me||!G||!G.plays[i])return [];
+  const idx=fanIndex().filter(o=>o.role!=='Opponent');if(!idx.length)return [];
+  const key=fanIdxKey+'|'+i+'|'+G.plays[i].x.length;if(fanPlayMemo.has(key))return fanPlayMemo.get(key);
+  const out=[];
+  computePlayers(i+1,i).forEach(r=>{
+    if(!(r.att||r.sk||r.car||r.tgt||r.rec||r.fga||r.xpa||r.ret||r.fl))return;
+    const o=idx.find(o=>o.p.t===T(r.team).abbr&&sameGuy(o.p,r.name));
+    if(o&&!out.some(u=>u.o.id===o.id))out.push({o,r,pts:fanPts(r,o.p.pos),what:fanWhat(r),i});
+  });
+  if(fanPlayMemo.size>4000)fanPlayMemo.clear();fanPlayMemo.set(key,out);return out;
+}
+function fanGameTotals(upto){const t={};for(let i=0;i<upto;i++)fanPlayInfo(i).forEach(u=>{t[u.o.id]=(t[u.o.id]||0)+u.pts});return t}
+function fanToastsOn(){try{return localStorage.getItem('dt.fanToasts')!=='off'}catch(e){return true}}
+const fmtPts=v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(2);
+const ptsCls=v=>'fpts '+(v>0?'up':v<0?'down':'zero');
+function fanToast(i){
+  if(!fanToastsOn())return;
+  const ups=fanPlayInfo(i);if(!ups.length)return;
+  const p=G.plays[i],tot=fanGameTotals(i+1);
+  ups.forEach(u=>fanPopup(u,p,null,()=>replayPlay(i),tot[u.o.id]||0));
+  if(FAN&&FAN.me)renderZone();
+}
+function fanPopup(u,p,where,onOpen,gameTot){
+  if(!fanToastsOn())return;
+  const box=$('toasts');{
+    const t=fanEl('div','toast');t.setAttribute('role','status');
+    const go=fanEl('button','go');go.type='button';
+    const k=fanEl('span','k',`${u.o.role} \u00b7 ${where?where+' \u00b7 ':''}${QN(p.q)} ${p.c}`);
+    const hd=fanEl('span','hd');hd.append(fanEl('span','nm',u.o.p.n),fanEl('span',ptsCls(u.pts),fmtPts(u.pts)));
+    const wt=fanEl('span','wt',u.what+(gameTot!=null?` \u00b7 ${gameTot.toFixed(2)} pts this game so far`:''));
+    const tx=fanEl('span','tx',shortText(p.x));
+    go.append(k,hd,wt,tx);go.setAttribute('aria-label',`${u.o.p.n}, ${u.o.role.toLowerCase()}: ${u.what}, about ${u.pts.toFixed(2)} fantasy points. Replay the play`);
+    go.onclick=()=>{onOpen();t.remove()};
+    const x=fanEl('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Dismiss');x.onclick=()=>t.remove();
+    t.append(go,x);box.prepend(t);
+    while(box.children.length>3)box.lastChild.remove();
+    let left=8000,last=Date.now(),paused=false;
+    const tick=()=>{if(!t.isConnected)return;const now=Date.now();if(!paused)left-=now-last;last=now;if(left<=0)t.remove();else setTimeout(tick,500)};
+    t.onpointerenter=e=>{if(e.pointerType==='mouse')paused=true};t.onpointerleave=e=>{if(e.pointerType==='mouse')paused=false};t.addEventListener('focusin',()=>paused=true);t.addEventListener('focusout',()=>paused=false);
+    setTimeout(tick,500);
+  }
+}
+// ---------- FF Zone: your players' plays from every game this week ----------
+const zoneGames={};          // id -> extracted game (finals fetched once, live games refreshed)
+let zoneSeen=null, zoneShow=6, zoneBigOnly=false, zoneTimer=null, zoneBusy=false;
+function withGame(g,fn){const old=G;G=g;try{return fn()}finally{G=old}}
+function ownedTeams(){const t=new Set();if(FAN&&FAN.me)FAN.me.players.concat(FAN.me.starters).forEach(id=>{const p=fp(id);if(p&&p.t)t.add(p.t)});return t}
+function zoneList(){const own=ownedTeams();return (scoreList||[]).filter(g=>g.state!=='pre'&&(own.has(g.a)||own.has(g.h)))}
+async function zoneRefresh(){
+  clearTimeout(zoneTimer);
+  if(!FAN||!FAN.me||!direct){renderZone();return}
+  if(zoneBusy)return;zoneBusy=true;
+  try{
+    for(const g of zoneList()){
+      if(G&&G.remote&&G.id===g.id)continue;                       // the game on screen comes from the page itself
+      const have=zoneGames[g.id];
+      if(have&&have.state==='post')continue;                       // finals don't change
+      if(have&&have.state===g.state&&g.state!=='in')continue;
+      try{const x=await remote('game',g.id);x.remote=true;zoneGames[g.id]=x}catch(e){}
+    }
+  }finally{zoneBusy=false}
+  renderZone(true);
+  const anyLive=zoneList().some(g=>g.state==='in');
+  zoneTimer=setTimeout(()=>{if(!document.hidden)zoneRefresh();else zoneTimer=setTimeout(zoneRefresh,5000)},anyLive?45000:5*60000);
+}
+function zoneEvents(){
+  const ev=[];
+  zoneList().forEach(sg=>{
+    const cur=G&&G.remote&&G.id===sg.id, g=cur?G:zoneGames[sg.id];if(!g)return;
+    const upto=cur?Math.min(S.i,g.plays.length):g.plays.length;
+    withGame(g,()=>{for(let i=0;i<upto;i++)fanPlayInfo(i).forEach(u=>{const p=g.plays[i];
+      ev.push({key:g.id+'|'+i+'|'+u.o.id,gid:g.id,i,cur,live:g.live,p,u,away:g.away.abbr,home:g.home.abbr,wc:p.wc||'',ord:i})})});
+  });
+  ev.sort((a,b)=>(b.wc||'').localeCompare(a.wc||'')||(a.gid===b.gid?b.ord-a.ord:0));
+  return ev;
+}
+function openZoneEvent(e){
+  if(e.cur){replayPlay(e.i);$('field').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+  autoMode=false;gp.value='r:'+e.gid;loadRemote(e.gid);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+function renderZone(fromRefresh){
+  const box=$('ffzone');if(!box)return;
+  if(!FAN||!FAN.me){box.hidden=true;return}
+  box.hidden=false;
+  const me=FAN.me,op=FAN.opp,sc=$('zScore');sc.innerHTML='';
+  if(FAN.hasMatch&&op){const a=fanEl('b',me.pts>op.pts?'lead':null,me.pts.toFixed(2)),bb=fanEl('b',op.pts>me.pts?'lead':null,op.pts.toFixed(2));
+    sc.append(fanEl('span',null,me.name),a,fanEl('span',null,'vs'),bb,fanEl('span',null,op.name))}
+  $('zSub').textContent=`${FAN.leagueName} \u00b7 Week ${FAN.week}`;
+  // starters who are playing right now
+  const ch=$('zChips');ch.innerHTML='';
+  me.starters.forEach(id=>{const p=fp(id);if(!p)return;const g=gameFor(p.t);if(!g||g.state!=='in')return;
+    const c=fanEl('div','zchip live');c.append(fanEl('b',null,p.n),fanEl('span','p',(+(me.pp[id]||0)).toFixed(2)+' pts'),fanEl('span','s',`${g.a} ${g.as}-${g.hs} ${g.h} \u00b7 ${g.detail}`));ch.appendChild(c)});
+  ch.hidden=!ch.children.length;
+  // feed
+  const isBig=e=>(e.p.sc&&/TOUCHDOWN|field goal is GOOD/i.test(e.p.x))||e.u.r.fl||e.u.r.int||Math.abs(e.u.pts)>=5;
+  const all=direct?zoneEvents():[], ev=zoneBigOnly?all.filter(isBig):all;
+  $('zAll').setAttribute('aria-selected',String(!zoneBigOnly));$('zBig').setAttribute('aria-selected',String(zoneBigOnly));
+  const feed=$('zFeed');feed.innerHTML='';
+  if(!direct){feed.appendChild(fanEl('li','zempty','The FF Zone needs the live feed, which works on the github.io version of this page.'))}
+  else if(!ev.length){
+    const next=(scoreList||[]).filter(g=>g.state==='pre'&&(ownedTeams().has(g.a)||ownedTeams().has(g.h))).sort((a,b)=>a.date<b.date?-1:1)[0];
+    feed.appendChild(fanEl('li','zempty',all.length?'No big plays yet. Touchdowns, turnovers and plays worth 5 or more points show up here.':zoneList().length?'No plays from your players yet.':`None of your players have played yet this week.${next?` Next: ${next.a} @ ${next.h}, ${new Date(next.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:''}`));
+  }
+  ev.slice(0,zoneShow).forEach(e=>{
+    const {p,u}=e, li=fanEl('li');
+    if(isBig(e))li.className='big';
+    const bt=fanEl('button');bt.type='button';
+    const top=fanEl('span','top');
+    if(e.live&&!e.cur&&e===ev.find(x=>x.gid===e.gid))top.appendChild(fanEl('span','lv','LIVE'));
+    top.append(fanEl('span','rl',u.o.role),fanEl('span',null,`${QN(p.q)} ${p.c} \u00b7 ${e.away} ${p.as}-${p.hs} ${e.home}`));
+    const wh=fanEl('span','wh');wh.append(fanEl('b',null,u.o.p.n),document.createTextNode(' \u00b7 '+u.what));
+    bt.append(top,fanEl('span',ptsCls(u.pts),fmtPts(u.pts)),wh,fanEl('span','tx',shortText(p.x)));
+    bt.setAttribute('aria-label',`${u.o.p.n}, ${u.what}, about ${u.pts.toFixed(2)} points. ${QN(p.q)} ${p.c}, ${e.away} ${p.as}, ${e.home} ${p.hs}. ${e.cur?'Replay the play':'Open this game'}`);
+    bt.onclick=()=>openZoneEvent(e);li.appendChild(bt);feed.appendChild(li);
+  });
+  $('zMoreRow').hidden=ev.length<=zoneShow;
+  // pop-ups for new plays from other games (the game on screen pops up as its plays are shown)
+  if(fromRefresh){
+    if(zoneSeen){all.filter(e=>!e.cur&&!zoneSeen.has(e.key)).slice(0,3).reverse().forEach(e=>fanPopup(e.u,e.p,`${e.away} @ ${e.home}`,()=>openZoneEvent(e)))}
+    zoneSeen=new Set(all.map(e=>e.key));
+  } else if(zoneSeen)all.forEach(e=>{if(e.cur)zoneSeen.add(e.key)});
+}
 function fantasyCount(a,h){if(!FAN||!FAN.me)return 0;return FAN.me.starters.filter(id=>{const p=fp(id);return p&&(p.t===a||p.t===h)}).length}
 function gameFor(team){return (scoreList||[]).find(g=>g.a===team||g.h===team)}
 function renderFantasy(){
@@ -1302,7 +1502,7 @@ function renderFantasy(){
     m.append(sd(me,'',me.pts>op.pts),fanEl('span','vs','vs'),sd(op,'r',op.pts>me.pts));b.appendChild(m);
   } else b.appendChild(fanMsg(FAN.seasonType!=='regular'?'Fantasy season is over.':`${me.name}: no matchup this week${me.pts?`, ${me.pts.toFixed(2)} points`:''}. Teams knocked out of the playoffs have no game.`));
   // stats from plays already shown, to put next to players in this game
-  const seen=G?computePlayers(Math.min(S.i,G.plays.length)):[];
+  const upto=G?Math.min(S.i,G.plays.length):0, seen=G?computePlayers(upto):[], gameTot=G?fanGameTotals(upto):{};
   const line=p=>{const r=seen.find(x=>T(x.team).abbr===p.t&&sameGuy(p,x.name));if(!r)return '';
     const bits=[];if(r.att)bits.push(`${r.comp}/${r.att}, ${r.py} pass yds`+(r.ptd?`, ${r.ptd} TD`:'')+(r.int?`, ${r.int} INT`:''));
     if(r.car)bits.push(`${r.car} car, ${r.ry} yds`+(r.rtd?`, ${r.rtd} TD`:''));if(r.rec||r.tgt)bits.push(`${r.rec} rec, ${r.recy} yds`+(r.rectd?`, ${r.rectd} TD`:''));
@@ -1316,19 +1516,33 @@ function renderFantasy(){
       if(g){if(g.state==='in'){sub+=` \u00b7 ${g.a} ${g.as}-${g.hs} ${g.h}, ${g.detail}`;live=true}else if(g.state==='pre')sub+=' \u00b7 '+new Date(g.date).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});else sub+=' \u00b7 Final'}
       else if(p.t)sub+=' \u00b7 No game this week';
       const sl=fanEl('span','sub'+(live?' live':''),sub);nm.appendChild(sl);
-      if(here){const st=line(p);if(st){const s2=fanEl('span','sub',(G.live?'So far: ':'Shown so far: ')+st);nm.appendChild(s2)}}
+      if(here){const st=line(p);if(st){const gt=gameTot[id];const s2=fanEl('span','sub',(G.live?'So far: ':'Shown so far: ')+st+(gt!=null?` \u00b7 about ${gt.toFixed(2)} pts`:''));nm.appendChild(s2)}}
       const pts=me.pp[id]??(op&&op.pp[id]);
       li.append(fanEl('span','pos',slots?slots[k]:p.pos),nm,fanEl('span','pts',pts!=null?(+pts).toFixed(2):''));ul.appendChild(li)});
     return ul};
   const slots=FAN.rosterPos.filter(x=>x!=='BN'&&x!=='IR'&&x!=='TAXI').map(x=>x==='SUPER_FLEX'?'SFLX':x==='REC_FLEX'?'RFLX':x==='WRRB_FLEX'?'W/R':x);
   b.append(fanEl('div','fsec','Your starters'),list(me.starters,slots));
+  // plays involving your players in this game, newest first (only plays already shown)
+  const ups=[];for(let i=upto-1;i>=0&&ups.length<8;i--)fanPlayInfo(i).forEach(u=>{if(ups.length<8)ups.push(u)});
+  if(ups.length){
+    b.appendChild(fanEl('div','fsec','Your players\u2019 plays in this game'));
+    const ul=fanEl('ul','fupd');
+    ups.forEach(u=>{const pl=G.plays[u.i];const li=fanEl('li');const bt=fanEl('button');bt.type='button';
+      const w=fanEl('span','w');w.append(fanEl('b',null,u.o.p.n+' '),document.createTextNode(u.what),fanEl('span',null,`${QN(pl.q)} ${pl.c} \u00b7 ${u.o.role}`));
+      bt.append(w,fanEl('span',ptsCls(u.pts),fmtPts(u.pts)));bt.setAttribute('aria-label',`${u.o.p.n}: ${u.what}, ${QN(pl.q)} ${pl.c}, about ${u.pts.toFixed(2)} points. Replay the play`);
+      bt.onclick=()=>replayPlay(u.i);li.appendChild(bt);ul.appendChild(li)});
+    b.appendChild(ul);
+  }
   const bench=me.players.filter(id=>!me.starters.includes(id));
   if(bench.length){const d=document.createElement('details');d.append(fanEl('summary',null,`Bench (${bench.length})`),list(bench));b.appendChild(d)}
   if(op){const d=document.createElement('details');d.append(fanEl('summary',null,`Opponent starters: ${op.name}`),list(op.starters,slots));b.appendChild(d)}
   const row=fanEl('div','row');const rf=fanEl('button','btn','Refresh');rf.type='button';rf.onclick=()=>fanRefresh();
-  const ch=fanEl('button','btn','Disconnect');ch.type='button';ch.onclick=()=>{clearTimeout(fanTimer);FAN=null;fanSave();try{localStorage.removeItem(FPK)}catch(e){}fanIdxKey='';renderFanForm();renderScores();if(G)renderFeed()};
+  const ch=fanEl('button','btn','Disconnect');ch.type='button';ch.onclick=()=>{clearTimeout(fanTimer);clearTimeout(zoneTimer);zoneSeen=null;FAN=null;renderZone();fanSave();try{localStorage.removeItem(FPK)}catch(e){}fanIdxKey='';renderFanForm();renderScores();if(G)renderFeed()};
   row.append(rf,ch);b.appendChild(row);
-  b.appendChild(fanEl('p','note',`Points are live from Sleeper (updated ${FAN.updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}), so during a replay they already count the whole game. Plays with your players are tagged in the play by play.`));
+  const tg=fanEl('label','tog');const cb=document.createElement('input');cb.type='checkbox';cb.checked=fanToastsOn();
+  cb.onchange=()=>{try{localStorage.setItem('dt.fanToasts',cb.checked?'on':'off')}catch(e){}if(!cb.checked)$('toasts').innerHTML=''};
+  tg.append(cb,'Pop up an update when one of your players is in a play');b.appendChild(tg);
+  b.appendChild(fanEl('p','note',`Points are live from Sleeper (updated ${FAN.updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}), so during a replay they already count the whole game. Points per play are estimated from the play text with your league\u2019s scoring, so they can differ a little from Sleeper.`));
 }
 let scoreMem={}, scoreList=null, scoreTick=0;
 function renderScores(list){
@@ -1355,6 +1569,7 @@ function renderScores(list){
     li.appendChild(b);ul.appendChild(li);
   });
   nav.hidden=false;
+  if(FAN&&FAN.me&&direct&&!zoneSeen&&!zoneBusy)zoneRefresh();
 }
 // Keep the scores bar fresh (every 30s, or every 60s through Composio), and in auto mode jump to a game the moment it goes live
 async function refreshScores(force){
@@ -1372,7 +1587,7 @@ async function loadRemote(id){
   try{
     const g=await remote('game',id);
     if(tok!==loadToken)return;
-    g.remote=true;showGame(g);renderScores();
+    g.remote=true;showGame(g);renderScores();if(FAN&&FAN.me){zoneGames[g.id]=g;renderZone()}
     if(g.live){setLive('ok',`Live · updated ${clock()}`,false);schedulePoll()}
     else if(autoMode)setLive('idle',`No game is on right now, so this is the latest final. The page switches to the next game as soon as it kicks off.${nextKick}`,false);
     else setLive('idle',g.state==='post'?'Final. Loaded from the live feed.':'This game has not started yet.',true,'Follow live games');
@@ -1421,6 +1636,8 @@ gp.onchange=()=>{autoMode=false;const v=gp.value;if(v.startsWith('r:'))loadRemot
 $('joinPick').onchange=()=>start(+$('joinPick').value);
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.v));
 $('awayBtn').onclick=stepAway;
+$('zMore').onclick=()=>{zoneShow+=12;renderZone()};
+$('zAll').onclick=()=>{zoneBigOnly=false;zoneShow=6;renderZone()};$('zBig').onclick=()=>{zoneBigOnly=true;zoneShow=6;renderZone()};
 $('ptabA').onclick=()=>setPTeam('a');$('ptabH').onclick=()=>setPTeam('h');
 $('liveBtn').onclick=()=>{const t=$('liveBtn').textContent,v=gp.value;
   if(t==='Follow live games'||t==='Go live'){autoMode=true;goLive();return}

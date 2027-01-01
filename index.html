@@ -108,6 +108,22 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .mystats{display:flex;gap:16px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mystats b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);line-height:1.1}
 .note{font-size:11px;color:var(--muted)}
+.shead{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em}
+.shead span:first-child{padding-left:7px}
+.shead span:last-child{text-align:right;padding-right:7px}
+.srows{display:grid;gap:7px}
+.srow{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 8px;align-items:baseline;font-variant-numeric:tabular-nums}
+.srow b{font-family:var(--display);font-size:17px;font-weight:700}
+.srow b:last-of-type{text-align:right}
+.srow span{font-size:12px;color:var(--muted);text-align:center;white-space:nowrap}
+.sbar{grid-column:1/-1;height:4px;border-radius:2px;overflow:hidden;display:flex;background:var(--line)}
+.sbar i{display:block;height:100%}
+.sleaders{display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.sleaders h3{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sline{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;font-size:13px;font-variant-numeric:tabular-nums;align-items:baseline}
+.sline .ab{font-family:var(--display);font-weight:700;letter-spacing:.04em;padding-left:6px;line-height:1.1}
+.sline .who{font-weight:600}
+.sline .num{color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
 @media (max-width:520px){.score{font-size:32px}.tname small{display:none}.chip{width:34px;height:34px;font-size:14px}.board{padding:10px 12px;gap:8px}.mid .dd{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.wpbar i{transition:none}.livebar .dot{animation:none!important}}
@@ -189,11 +205,19 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
           <button class="pick" type="button" data-v="fg" id="pk-fg">Field goal</button>
         </div>
         <div class="verdict" id="verdict" aria-live="polite"></div>
-        <div class="mystats">
+        <div class="mystats" id="mystatsRow">
           <div><b id="stPts">0</b>Points</div>
           <div><b id="stAcc">0/0</b>Correct</div>
           <div><b id="stStreak">0</b>Streak</div>
         </div>
+      </section>
+
+      <section class="card" aria-label="Game stats">
+        <h2>Stats <small id="statsAsOf"></small></h2>
+        <div class="shead"><span id="shA"></span><span></span><span id="shH"></span></div>
+        <div class="srows" id="statsTeams"></div>
+        <div class="sleaders" id="statsLeaders"></div>
+        <div class="note">Counted from the plays shown so far, so replays never give away what happens next. Totals can differ slightly from the official box score.</div>
       </section>
 
     </div>
@@ -461,6 +485,112 @@ function renderFeed(){
 }
 function renderStats(){
   $('stPts').textContent=S.me.pts;$('stAcc').textContent=S.me.ok+'/'+S.me.n;$('stStreak').textContent=S.me.streak;
+  renderGameStats();
+}
+// ---------- game stats (from plays already shown, so replays never spoil) ----------
+function statName(s){return s.replace(/^\s*(\([^)]*\)\s*)+/,'').replace(/\S+ reported in as eligible\.?\s*/gi,'').trim()}
+function computeStats(upto){
+  const blank=()=>({plays:0,yds:0,passYds:0,rushYds:0,comp:0,att:0,rushAtt:0,fd:0,d3:0,d3c:0,d4:0,d4c:0,to:0,sacks:0,pen:0,penYds:0});
+  const T2={a:blank(),h:blank()}, P={};
+  const pl=(team,name)=>{const k=team+'|'+name;return P[k]||(P[k]={team,name,comp:0,att:0,py:0,ptd:0,int:0,car:0,ry:0,rtd:0,rec:0,recy:0,rectd:0})};
+  for(let i=0;i<upto;i++){
+    const p=G.plays[i], k=cat(p), t=p.st, x=statName(p.x), tm=T2[t];
+    if(!tm)continue;
+    const pm=p.x.match(/PENALTY on ([A-Z]{2,3})-[^,]*,[^,]*, (\d+) yards/);
+    if(pm){const who=pm[1]===T(t).abbr||pm[1].startsWith(T(t).abbr.slice(0,2))?t:other(t);T2[who].pen++;T2[who].penYds+=+pm[2]}
+    // a "Penalty" play without "No Play" still happened (flag after the play): count it as the run or pass it was
+    let kk=k, gainOf=()=>p.g;
+    if(p.ty==='Penalty'){
+      const nx=G.plays[i+1];
+      if(/no play/i.test(p.x)){
+        if(p.dn>0&&nx&&nx.st===t&&nx.dn===1&&(p.dn>1||nx.sy<=p.sy-p.ds)&&nx.sy<p.sy)tm.fd++;
+        continue;
+      }
+      kk=/ pass |sacked|scrambles/.test(x)?'pass':/ (left|right|up the middle) /.test(x)?'run':null;
+      if(!kk||p.dn===0)continue;
+      gainOf=()=>{const m=x.match(/for (-?\d+) yards?/)||(/no gain/.test(x)?[0,'0']:null);return m?+m[1]:0};
+    } else if(!isSnap(p)||k==='punt'||k==='fg')continue;
+    const td=/TOUCHDOWN/.test(p.x)&&!p.to;
+    let gain=0;
+    if(kk==='pass'){
+      if(/sacked/.test(x)){tm.sacks++;gain=gainOf();tm.passYds+=gainOf()}
+      else if(/scrambles/.test(x)){const m=x.match(/^(.+?) scrambles/);gain=gainOf();tm.rushAtt++;tm.rushYds+=gainOf();if(m){const r=pl(t,m[1]);r.car++;r.ry+=gainOf();if(td)r.rtd++}}
+      else{
+        const qb=(x.match(/^(.+?) pass /)||[])[1];
+        const q=qb?pl(t,qb):null;
+        tm.att++;if(q)q.att++;
+        if(/intercepted/i.test(x)){if(q)q.int++}
+        else if(/incomplete|spiked/i.test(x)){}
+        else{
+          gain=gainOf();tm.comp++;tm.passYds+=gainOf();
+          if(q){q.comp++;q.py+=gainOf();if(td)q.ptd++}
+          const rn=(x.match(/ to ([A-Z][\w'.-]*(?: [A-Z][a-z][\w'-]*)?)/)||[])[1];
+          if(rn){const r=pl(t,rn);r.rec++;r.recy+=gainOf();if(td)r.rectd++}
+        }
+      }
+    } else if(kk==='run'){
+      const rn=(x.match(/^(.+?) (?:left|right|up the middle|to |kneels|for |rushed|FUMBLES)/)||[])[1];
+      gain=gainOf();tm.rushAtt++;tm.rushYds+=gainOf();
+      if(rn){const r=pl(t,rn);r.car++;r.ry+=gainOf();if(td)r.rtd++}
+    }
+    tm.plays++;tm.yds+=gain;
+    if(p.to)tm.to++;
+    const conv=!p.to&&(td||gain>=p.ds);
+    if(conv)tm.fd++;
+    if(p.dn===3){tm.d3++;if(conv)tm.d3c++}
+    if(p.dn===4){tm.d4++;if(conv)tm.d4c++}
+  }
+  const lead=(team,key)=>Object.values(P).filter(r=>r.team===team&&(key==='py'?r.att:key==='ry'?r.car:r.rec)).sort((a,b)=>b[key]-a[key])[0]||null;
+  return {T:T2,lead:{pass:{a:lead('a','py'),h:lead('h','py')},rush:{a:lead('a','ry'),h:lead('h','ry')},rec:{a:lead('a','recy'),h:lead('h','recy')}}};
+}
+
+function renderGameStats(){
+  const upto=Math.min(S.i,G.plays.length), st=computeStats(upto), A=st.T.a, H=st.T.h;
+  const last=G.plays[upto-1];
+  $('statsAsOf').textContent=last?`Through ${QN(last.q)} ${last.c}`:'Before kickoff';
+  $('shA').textContent=G.away.abbr;$('shA').style.borderLeft='4px solid '+G.away.color;
+  $('shH').textContent=G.home.abbr;$('shH').style.borderRight='4px solid '+G.home.color;
+  const pct=(c,n)=>n?`${c}/${n}`:'0/0';
+  const rows=[
+    ['Total yards',A.yds,H.yds,true],
+    ['Passing yards',A.passYds,H.passYds,true],
+    ['Rushing yards',A.rushYds,H.rushYds,true],
+    ['Completions',pct(A.comp,A.att),pct(H.comp,H.att)],
+    ['Carries',A.rushAtt,H.rushAtt],
+    ['Yards per play',A.plays?(A.yds/A.plays).toFixed(1):'0.0',H.plays?(H.yds/H.plays).toFixed(1):'0.0'],
+    ['First downs',A.fd,H.fd,true],
+    ['3rd down',pct(A.d3c,A.d3),pct(H.d3c,H.d3)],
+    ['4th down',pct(A.d4c,A.d4),pct(H.d4c,H.d4)],
+    ['Sacks taken',A.sacks,H.sacks],
+    ['Turnovers',A.to,H.to],
+    ['Penalties',`${A.pen}-${A.penYds}`,`${H.pen}-${H.penYds}`]
+  ];
+  const box=$('statsTeams');box.innerHTML='';
+  rows.forEach(([label,a,h,bar])=>{
+    const r=document.createElement('div');r.className='srow';
+    const ba=document.createElement('b'),sp=document.createElement('span'),bh=document.createElement('b');
+    ba.textContent=a;sp.textContent=label;bh.textContent=h;r.append(ba,sp,bh);
+    if(bar){const tot=Math.max(0,a)+Math.max(0,h);const w=tot?Math.max(0,a)/tot*100:50;
+      const sb=document.createElement('div');sb.className='sbar';
+      sb.innerHTML=`<i style="width:${w}%;background:${G.away.color}"></i><i style="width:${100-w}%;background:${G.home.color}"></i>`;r.appendChild(sb)}
+    box.appendChild(r);
+  });
+  const L=$('statsLeaders');L.innerHTML='';
+  const fmt={
+    pass:p=>`${p.comp}/${p.att}, ${p.py} yds`+(p.ptd?`, ${p.ptd} TD`:'')+(p.int?`, ${p.int} INT`:''),
+    rush:p=>`${p.car} car, ${p.ry} yds`+(p.rtd?`, ${p.rtd} TD`:''),
+    rec:p=>`${p.rec} rec, ${p.recy} yds`+(p.rectd?`, ${p.rectd} TD`:'')
+  };
+  [['pass','Passing'],['rush','Rushing'],['rec','Receiving']].forEach(([k,label])=>{
+    const sec=document.createElement('div');const h3=document.createElement('h3');h3.textContent=label;sec.appendChild(h3);
+    ['a','h'].forEach(t=>{const p=st.lead[k][t];const line=document.createElement('div');line.className='sline';
+      const ab=document.createElement('span');ab.className='ab';ab.textContent=T(t).abbr;ab.style.borderLeft='4px solid '+T(t).color;
+      const body=document.createElement('span');
+      if(p){const w=document.createElement('span');w.className='who';w.textContent=p.name+' ';const n=document.createElement('span');n.className='num';n.textContent=fmt[k](p);body.append(w,n)}
+      else{body.className='num';body.textContent='—'}
+      line.append(ab,body);sec.appendChild(line)});
+    L.appendChild(sec);
+  });
 }
 
 // ---------- Catch Me Up ----------

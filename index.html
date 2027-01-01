@@ -1,5 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Drive Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#17212B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drive Tracker">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -138,6 +146,23 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .fmatch .side.r{text-align:right}
 .fmatch .vs{font-size:12px;color:var(--muted);padding-bottom:4px}
 .fmatch .side.lead b{color:var(--good)}
+.fproj{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.fproj .row2{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.fproj .row2 b{color:var(--ink);font-weight:600}
+.fwin{display:grid;gap:4px}
+.fwin .bar{height:8px;border-radius:4px;overflow:hidden;display:flex;background:var(--line)}
+.fwin .bar i{display:block;height:100%}
+.fwin .bar i:first-child{background:var(--accent)}
+.fwin .bar i:last-child{background:var(--muted);opacity:.55}
+.fwin .lab{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.fwin .lab b{color:var(--ink);font-size:14px}
+.fleft{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fleft div{background:var(--bg);border-radius:8px;padding:6px 8px;display:grid;gap:1px}
+.fleft b{font-family:var(--display);font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.flist .ptsw{display:grid;justify-items:end;gap:1px}
+.flist .proj{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pace{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px;color:#fff}
+.pace.boom{background:var(--good)}.pace.bust{background:var(--bad)}
 .fsec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 -4px}
 .flist{list-style:none;margin:0;padding:0}
 .flist li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -268,6 +293,9 @@ select{font:inherit;font-size:14px;padding:7px 10px;border-radius:7px;border:1px
 .foot{font-size:12px;color:var(--muted);max-width:75ch}
 /* ---- mobile layout (a setting: Auto uses it on narrow screens) ---- */
 .setbtn,.tabbar{display:none}
+.installbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;align-self:center}
+html[data-layout="mobile"] .installbox{grid-column:1/-1}
+@media (display-mode:standalone){html[data-layout="mobile"] .top{padding-top:env(safe-area-inset-top,0px)}}
 html[data-layout="mobile"] .wrap{max-width:560px;gap:12px;padding-top:10px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html[data-layout="mobile"] .top{flex-wrap:nowrap;align-items:center;gap:10px}
 html[data-layout="mobile"] .brand{font-size:21px;order:-1;flex:1}
@@ -327,6 +355,7 @@ html[data-layout="mobile"] .card h2{font-size:18px}
       <label for="gamePick">Game<select id="gamePick"><optgroup id="ogLive" label="This week · live feed" hidden></optgroup><optgroup id="ogSaved" label="Saved · recent games"></optgroup></select></label>
       <label for="joinPick">Join at<select id="joinPick"></select></label>
       <label for="layoutPick">Layout<select id="layoutPick"><option value="auto">Auto</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></label>
+      <div class="installbox" id="installBox" hidden><button class="btn primary" id="installBtn" type="button" hidden>Install app</button><span class="note" id="installNote"></span></div>
       <label for="pacePick">Time to call<select id="pacePick"><option value="10000">10 sec</option><option value="6000" selected>6 sec</option><option value="3000">3 sec</option></select></label>
     </div>
   </div>
@@ -1253,7 +1282,7 @@ function start(ji){
 }
 
 // ---------- live feed (through the viewer's Composio connector) ----------
-const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIHNpPWMuZ2V0KCdzaXR1YXRpb24nKSBvciB7fTtpZHM9e3hbJ3RlYW0nXVsnaWQnXTp4Wyd0ZWFtJ11bJ2FiYnJldmlhdGlvbiddIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119CiAgICBvdXQuYXBwZW5kKHsncG9zcyc6aWRzLmdldChzaS5nZXQoJ3Bvc3Nlc3Npb24nKSwnJyksJ3J6Jzpib29sKHNpLmdldCgnaXNSZWRab25lJykpLCdkbic6c2kuZ2V0KCdkb3duJywwKSwnZHMnOnNpLmdldCgnZGlzdGFuY2UnLDApLCdkZCc6c2kuZ2V0KCdzaG9ydERvd25EaXN0YW5jZVRleHQnKSBvciBzaS5nZXQoJ2Rvd25EaXN0YW5jZVRleHQnKSBvciAnJywnaWQnOmVbJ2lkJ10sJ2EnOnQuZ2V0KCdhd2F5JyksJ2gnOnQuZ2V0KCdob21lJyksJ2FzJzpzYy5nZXQoJ2F3YXknKSwnaHMnOnNjLmdldCgnaG9tZScpLCdhYyc6Y28uZ2V0KCdhd2F5JyksJ2hjJzpjby5nZXQoJ2hvbWUnKSwnZGF0ZSc6ZVsnZGF0ZSddLCdzdGF0ZSc6c3RbJ3N0YXRlJ10sJ2RldGFpbCc6c3RbJ3Nob3J0RGV0YWlsJ119KQogIHdrPWQuZ2V0KCd3ZWVrJyx7fSkuZ2V0KCdudW1iZXInKTtzcz1kLmdldCgnc2Vhc29uJyx7fSk7Y2FsPVtdCiAgZm9yIGMgaW4gZC5nZXQoJ2xlYWd1ZXMnLFt7fV0pWzBdLmdldCgnY2FsZW5kYXInLFtdKToKICAgIGlmIGMuZ2V0KCd2YWx1ZScpPT0nMic6Y2FsPVt7J3YnOmludCh4Wyd2YWx1ZSddKSwnbCc6eC5nZXQoJ2xhYmVsJywnJyl9IGZvciB4IGluIGMuZ2V0KCdlbnRyaWVzJyxbXSldCiAgcHJpbnQoanNvbi5kdW1wcyh7J3dlZWsnOndrLCdzZWFzb24nOnNzLmdldCgneWVhcicpLCd0eXBlJzpzcy5nZXQoJ3R5cGUnKSwnd2Vla3MnOmNhbCwnZ2FtZXMnOm91dH0sc2VwYXJhdG9ycz0oJywnLCc6JykpKTtzeXMuZXhpdCgpClNLSVA9eydPZmZpY2lhbCBUaW1lb3V0JywnVGltZW91dCcsJ0VuZCBQZXJpb2QnLCdUd28tbWludXRlIHdhcm5pbmcnLCdFbmQgb2YgSGFsZicsJ0VuZCBvZiBHYW1lJywnRW5kIG9mIFJlZ3VsYXRpb24nfQpjb21wPWRbJ2hlYWRlciddWydjb21wZXRpdGlvbnMnXVswXTt0ZWFtcz17fQpmb3IgYyBpbiBjb21wWydjb21wZXRpdG9ycyddOgogIHQ9Y1sndGVhbSddO3RlYW1zW2NbJ2hvbWVBd2F5J11dPXsnaWQnOnRbJ2lkJ10sJ2FiYnInOnRbJ2FiYnJldmlhdGlvbiddLCduYW1lJzp0WydkaXNwbGF5TmFtZSddLCdzaG9ydCc6dC5nZXQoJ25hbWUnLCcnKSwnY29sb3InOicjJyt0LmdldCgnY29sb3InLCc1NTU1NTUnKSwnc2NvcmUnOmludChjLmdldCgnc2NvcmUnKSBvciAwKX0Kc2lkZT17dGVhbXNbJ2hvbWUnXVsnaWQnXTonaCcsdGVhbXNbJ2F3YXknXVsnaWQnXTonYSd9CndwPXt3WydwbGF5SWQnXTpyb3VuZCh3Wydob21lV2luUGVyY2VudGFnZSddKjEwMCkgZm9yIHcgaW4gZC5nZXQoJ3dpbnByb2JhYmlsaXR5JyxbXSl9CmRyaXZlcz1saXN0KGQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ3ByZXZpb3VzJyxbXSkpO2N1cj1kLmdldCgnZHJpdmVzJyx7fSkuZ2V0KCdjdXJyZW50JykKaWYgY3VyIGFuZCBjdXIuZ2V0KCdpZCcpIG5vdCBpbiBbeFsnaWQnXSBmb3IgeCBpbiBkcml2ZXNdOmRyaXZlcy5hcHBlbmQoY3VyKQpwbGF5cz1bXTtkbD1bXTtsdz01MApmb3IgZGksZHIgaW4gZW51bWVyYXRlKGRyaXZlcyk6CiAgZHQ9c2lkZS5nZXQoZHIuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLCdoJyk7ZGwuYXBwZW5kKHsndCc6ZHQsJ3InOmRyLmdldCgnZGlzcGxheVJlc3VsdCcsJycpLCdkJzpkci5nZXQoJ2Rlc2NyaXB0aW9uJywnJyl9KQogIGZvciBwIGluIGRyLmdldCgncGxheXMnLFtdKToKICAgIHR5PXBbJ3R5cGUnXVsndGV4dCddCiAgICBpZiB0eSBpbiBTS0lQOmNvbnRpbnVlCiAgICBzPXAuZ2V0KCdzdGFydCcse30pO2U9cC5nZXQoJ2VuZCcse30pCiAgICBpZiBwWydpZCddIGluIHdwOmx3PXdwW3BbJ2lkJ11dCiAgICBwbGF5cy5hcHBlbmQoeyd3Yyc6cC5nZXQoJ3dhbGxjbG9jaycsJycpLCdxJzpwWydwZXJpb2QnXVsnbnVtYmVyJ10sJ2MnOnBbJ2Nsb2NrJ11bJ2Rpc3BsYXlWYWx1ZSddLCd0eSc6dHksJ3gnOnBbJ3RleHQnXSwnc3QnOnNpZGUuZ2V0KHMuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLGR0KSwnc3knOnMuZ2V0KCd5YXJkc1RvRW5kem9uZScpLCdkbic6cy5nZXQoJ2Rvd24nLDApLCdkcyc6cy5nZXQoJ2Rpc3RhbmNlJywwKSwnZXQnOnNpZGUuZ2V0KGUuZ2V0KCd0ZWFtJyx7fSkuZ2V0KCdpZCcpLGR0KSwnZXknOmUuZ2V0KCd5YXJkc1RvRW5kem9uZScpLCdlZG4nOmUuZ2V0KCdkb3duJywwKSwnZWRzJzplLmdldCgnZGlzdGFuY2UnLDApLCdnJzpwLmdldCgnc3RhdFlhcmRhZ2UnLDApLCdocyc6cC5nZXQoJ2hvbWVTY29yZScsMCksJ2FzJzpwLmdldCgnYXdheVNjb3JlJywwKSwnc2MnOjEgaWYgcC5nZXQoJ3Njb3JpbmdQbGF5JykgZWxzZSAwLCd0byc6MSBpZiBwLmdldCgnaXNUdXJub3ZlcicpIGVsc2UgMCwndyc6bHcsJ2RyJzpkaSwnbyc6ZHR9KQpzdD1jb21wWydzdGF0dXMnXVsndHlwZSddO3N0dD1jb21wWydzdGF0dXMnXQpwcmludChqc29uLmR1bXBzKHsnaWQnOmNvbXBbJ2lkJ10sJ3N0YXR1cyc6c3RbJ3Nob3J0RGV0YWlsJ10gaWYgc3RbJ3N0YXRlJ10hPSdwb3N0JyBlbHNlICdGaW5hbCcsJ2xpdmUnOnN0WydzdGF0ZSddPT0naW4nLCdzdGF0ZSc6c3RbJ3N0YXRlJ10sJ2Nsb2NrJzpzdHQuZ2V0KCdkaXNwbGF5Q2xvY2snKSwncGVyaW9kJzpzdHQuZ2V0KCdwZXJpb2QnKSwnZGF0ZSc6Y29tcFsnZGF0ZSddLCdob21lJzp0ZWFtc1snaG9tZSddLCdhd2F5Jzp0ZWFtc1snYXdheSddLCdkcml2ZXMnOmRsLCdwbGF5cyc6cGxheXN9LHNlcGFyYXRvcnM9KCcsJywnOicpKSkK';
+const PY='aW1wb3J0IGpzb24sc3lzCmQ9anNvbi5sb2FkKHN5cy5zdGRpbik7bW9kZT1zeXMuYXJndlsxXQppZiBtb2RlPT0nbGlzdCc6CiAgb3V0PVtdCiAgZm9yIGUgaW4gZC5nZXQoJ2V2ZW50cycsW10pOgogICAgYz1lWydjb21wZXRpdGlvbnMnXVswXTtzdD1lWydzdGF0dXMnXVsndHlwZSddO3Q9e3hbJ2hvbWVBd2F5J106eFsndGVhbSddWydhYmJyZXZpYXRpb24nXSBmb3IgeCBpbiBjWydjb21wZXRpdG9ycyddfQogICAgc2M9e3hbJ2hvbWVBd2F5J106aW50KHguZ2V0KCdzY29yZScpIG9yIDApIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119O2NvPXt4Wydob21lQXdheSddOicjJysoeFsndGVhbSddLmdldCgnY29sb3InKSBvciAnNTU1NTU1JykgZm9yIHggaW4gY1snY29tcGV0aXRvcnMnXX0KICAgIHNpPWMuZ2V0KCdzaXR1YXRpb24nKSBvciB7fTtpZHM9e3hbJ3RlYW0nXVsnaWQnXTp4Wyd0ZWFtJ11bJ2FiYnJldmlhdGlvbiddIGZvciB4IGluIGNbJ2NvbXBldGl0b3JzJ119CiAgICBvdXQuYXBwZW5kKHsncGVyJzplWydzdGF0dXMnXS5nZXQoJ3BlcmlvZCcsMCksJ2Nsayc6ZVsnc3RhdHVzJ10uZ2V0KCdjbG9jaycpLCdwb3NzJzppZHMuZ2V0KHNpLmdldCgncG9zc2Vzc2lvbicpLCcnKSwncnonOmJvb2woc2kuZ2V0KCdpc1JlZFpvbmUnKSksJ2RuJzpzaS5nZXQoJ2Rvd24nLDApLCdkcyc6c2kuZ2V0KCdkaXN0YW5jZScsMCksJ2RkJzpzaS5nZXQoJ3Nob3J0RG93bkRpc3RhbmNlVGV4dCcpIG9yIHNpLmdldCgnZG93bkRpc3RhbmNlVGV4dCcpIG9yICcnLCdpZCc6ZVsnaWQnXSwnYSc6dC5nZXQoJ2F3YXknKSwnaCc6dC5nZXQoJ2hvbWUnKSwnYXMnOnNjLmdldCgnYXdheScpLCdocyc6c2MuZ2V0KCdob21lJyksJ2FjJzpjby5nZXQoJ2F3YXknKSwnaGMnOmNvLmdldCgnaG9tZScpLCdkYXRlJzplWydkYXRlJ10sJ3N0YXRlJzpzdFsnc3RhdGUnXSwnZGV0YWlsJzpzdFsnc2hvcnREZXRhaWwnXX0pCiAgd2s9ZC5nZXQoJ3dlZWsnLHt9KS5nZXQoJ251bWJlcicpO3NzPWQuZ2V0KCdzZWFzb24nLHt9KTtjYWw9W10KICBmb3IgYyBpbiBkLmdldCgnbGVhZ3VlcycsW3t9XSlbMF0uZ2V0KCdjYWxlbmRhcicsW10pOgogICAgaWYgYy5nZXQoJ3ZhbHVlJyk9PScyJzpjYWw9W3sndic6aW50KHhbJ3ZhbHVlJ10pLCdsJzp4LmdldCgnbGFiZWwnLCcnKX0gZm9yIHggaW4gYy5nZXQoJ2VudHJpZXMnLFtdKV0KICBwcmludChqc29uLmR1bXBzKHsnd2Vlayc6d2ssJ3NlYXNvbic6c3MuZ2V0KCd5ZWFyJyksJ3R5cGUnOnNzLmdldCgndHlwZScpLCd3ZWVrcyc6Y2FsLCdnYW1lcyc6b3V0fSxzZXBhcmF0b3JzPSgnLCcsJzonKSkpO3N5cy5leGl0KCkKU0tJUD17J09mZmljaWFsIFRpbWVvdXQnLCdUaW1lb3V0JywnRW5kIFBlcmlvZCcsJ1R3by1taW51dGUgd2FybmluZycsJ0VuZCBvZiBIYWxmJywnRW5kIG9mIEdhbWUnLCdFbmQgb2YgUmVndWxhdGlvbid9CmNvbXA9ZFsnaGVhZGVyJ11bJ2NvbXBldGl0aW9ucyddWzBdO3RlYW1zPXt9CmZvciBjIGluIGNvbXBbJ2NvbXBldGl0b3JzJ106CiAgdD1jWyd0ZWFtJ107dGVhbXNbY1snaG9tZUF3YXknXV09eydpZCc6dFsnaWQnXSwnYWJicic6dFsnYWJicmV2aWF0aW9uJ10sJ25hbWUnOnRbJ2Rpc3BsYXlOYW1lJ10sJ3Nob3J0Jzp0LmdldCgnbmFtZScsJycpLCdjb2xvcic6JyMnK3QuZ2V0KCdjb2xvcicsJzU1NTU1NScpLCdzY29yZSc6aW50KGMuZ2V0KCdzY29yZScpIG9yIDApfQpzaWRlPXt0ZWFtc1snaG9tZSddWydpZCddOidoJyx0ZWFtc1snYXdheSddWydpZCddOidhJ30Kd3A9e3dbJ3BsYXlJZCddOnJvdW5kKHdbJ2hvbWVXaW5QZXJjZW50YWdlJ10qMTAwKSBmb3IgdyBpbiBkLmdldCgnd2lucHJvYmFiaWxpdHknLFtdKX0KZHJpdmVzPWxpc3QoZC5nZXQoJ2RyaXZlcycse30pLmdldCgncHJldmlvdXMnLFtdKSk7Y3VyPWQuZ2V0KCdkcml2ZXMnLHt9KS5nZXQoJ2N1cnJlbnQnKQppZiBjdXIgYW5kIGN1ci5nZXQoJ2lkJykgbm90IGluIFt4WydpZCddIGZvciB4IGluIGRyaXZlc106ZHJpdmVzLmFwcGVuZChjdXIpCnBsYXlzPVtdO2RsPVtdO2x3PTUwCmZvciBkaSxkciBpbiBlbnVtZXJhdGUoZHJpdmVzKToKICBkdD1zaWRlLmdldChkci5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksJ2gnKTtkbC5hcHBlbmQoeyd0JzpkdCwncic6ZHIuZ2V0KCdkaXNwbGF5UmVzdWx0JywnJyksJ2QnOmRyLmdldCgnZGVzY3JpcHRpb24nLCcnKX0pCiAgZm9yIHAgaW4gZHIuZ2V0KCdwbGF5cycsW10pOgogICAgdHk9cFsndHlwZSddWyd0ZXh0J10KICAgIGlmIHR5IGluIFNLSVA6Y29udGludWUKICAgIHM9cC5nZXQoJ3N0YXJ0Jyx7fSk7ZT1wLmdldCgnZW5kJyx7fSkKICAgIGlmIHBbJ2lkJ10gaW4gd3A6bHc9d3BbcFsnaWQnXV0KICAgIHBsYXlzLmFwcGVuZCh7J3djJzpwLmdldCgnd2FsbGNsb2NrJywnJyksJ3EnOnBbJ3BlcmlvZCddWydudW1iZXInXSwnYyc6cFsnY2xvY2snXVsnZGlzcGxheVZhbHVlJ10sJ3R5Jzp0eSwneCc6cFsndGV4dCddLCdzdCc6c2lkZS5nZXQocy5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdzeSc6cy5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2RuJzpzLmdldCgnZG93bicsMCksJ2RzJzpzLmdldCgnZGlzdGFuY2UnLDApLCdldCc6c2lkZS5nZXQoZS5nZXQoJ3RlYW0nLHt9KS5nZXQoJ2lkJyksZHQpLCdleSc6ZS5nZXQoJ3lhcmRzVG9FbmR6b25lJyksJ2Vkbic6ZS5nZXQoJ2Rvd24nLDApLCdlZHMnOmUuZ2V0KCdkaXN0YW5jZScsMCksJ2cnOnAuZ2V0KCdzdGF0WWFyZGFnZScsMCksJ2hzJzpwLmdldCgnaG9tZVNjb3JlJywwKSwnYXMnOnAuZ2V0KCdhd2F5U2NvcmUnLDApLCdzYyc6MSBpZiBwLmdldCgnc2NvcmluZ1BsYXknKSBlbHNlIDAsJ3RvJzoxIGlmIHAuZ2V0KCdpc1R1cm5vdmVyJykgZWxzZSAwLCd3JzpsdywnZHInOmRpLCdvJzpkdH0pCnN0PWNvbXBbJ3N0YXR1cyddWyd0eXBlJ107c3R0PWNvbXBbJ3N0YXR1cyddCnByaW50KGpzb24uZHVtcHMoeydpZCc6Y29tcFsnaWQnXSwnc3RhdHVzJzpzdFsnc2hvcnREZXRhaWwnXSBpZiBzdFsnc3RhdGUnXSE9J3Bvc3QnIGVsc2UgJ0ZpbmFsJywnbGl2ZSc6c3RbJ3N0YXRlJ109PSdpbicsJ3N0YXRlJzpzdFsnc3RhdGUnXSwnY2xvY2snOnN0dC5nZXQoJ2Rpc3BsYXlDbG9jaycpLCdwZXJpb2QnOnN0dC5nZXQoJ3BlcmlvZCcpLCdkYXRlJzpjb21wWydkYXRlJ10sJ2hvbWUnOnRlYW1zWydob21lJ10sJ2F3YXknOnRlYW1zWydhd2F5J10sJ2RyaXZlcyc6ZGwsJ3BsYXlzJzpwbGF5c30sc2VwYXJhdG9ycz0oJywnLCc6JykpKQo=';
 const SERVER='Composio', TOOL='COMPOSIO_REMOTE_BASH_TOOL', POLL_MS=20000;
 const FATAL=['needs_reauth','server_not_connected','selection_required','not_in_manifest','approval_required','consent_required','blocked_by_policy','not_granted','capability_disabled','capability_removed','server_not_found'];
 let mcp=null, pollT=null, loadToken=0;
@@ -1279,6 +1308,7 @@ function extractList(d){
   const games=(d.events||[]).map(e=>{const c=e.competitions[0],st=e.status.type,t={},sc={},co={};c.competitors.forEach(x=>{t[x.homeAway]=x.team.abbreviation;sc[x.homeAway]=+(x.score||0);co[x.homeAway]='#'+(x.team.color||'555555')});
     const si=c.situation||{},ids={};c.competitors.forEach(x=>ids[x.team.id]=x.team.abbreviation);
     return {id:e.id,a:t.away,h:t.home,as:sc.away,hs:sc.home,ac:co.away,hc:co.home,date:e.date,state:st.state,detail:st.shortDetail,
+      per:e.status.period||0,clk:e.status.clock??null,
       poss:ids[si.possession]||'',rz:!!si.isRedZone,dn:si.down||0,ds:si.distance||0,dd:si.shortDownDistanceText||si.downDistanceText||''}});
   let weeks=[];
   ((d.leagues||[{}])[0].calendar||[]).forEach(c=>{if(c.value==='2')weeks=(c.entries||[]).map(x=>({v:+x.value,l:x.label||''}))});
@@ -1451,6 +1481,7 @@ async function fanRefresh(first){
     const side=(r,m)=>({name:uname(r.owner_id),starters:(m&&m.starters)||r.starters||[],players:r.players||[],pts:m?(m.custom_points??m.points??0):0,pp:(m&&m.players_points)||{}});
     const ids=[...new Set([...(mine.players||[]),...(mine.starters||[]),...(oppRoster?[...(oppRoster.players||[]),...((om&&om.starters)||[])]:[])])];
     FAN.players=await fanPlayers(ids);
+    try{FAN.proj=await fanProjections(ids.filter(id=>id&&id!=='0'))}catch(e){FAN.proj=FAN.proj||null}
     FAN.me=side(mine,mm);FAN.opp=oppRoster?side(oppRoster,om):null;FAN.hasMatch=!!mm;FAN.updated=new Date();
     renderFantasy();renderScores();if(G&&S)renderFeed();
     zoneRefresh();
@@ -1592,7 +1623,8 @@ function renderZone(fromRefresh){
   box.hidden=false;
   const me=FAN.me,op=FAN.opp,sc=$('zScore');sc.innerHTML='';
   if(FAN.hasMatch&&op){const a=fanEl('b',me.pts>op.pts?'lead':null,me.pts.toFixed(2)),bb=fanEl('b',op.pts>me.pts?'lead':null,op.pts.toFixed(2));
-    sc.append(fanEl('span',null,me.name),a,fanEl('span',null,'vs'),bb,fanEl('span',null,op.name))}
+    sc.append(fanEl('span',null,me.name),a,fanEl('span',null,'vs'),bb,fanEl('span',null,op.name));
+    if(FAN.winPct!=null)sc.appendChild(fanEl('span',null,`\u00b7 ${FAN.winPct}% to win`))}
   $('zSub').textContent=`${FAN.leagueName} \u00b7 Week ${FAN.week}`;
   // starters who are playing right now
   const ch=$('zChips');ch.innerHTML='';
@@ -1676,6 +1708,39 @@ function setZoneMode(on){
   else if(G&&G.remote&&G.live)setLive('ok',`Live \u00b7 updated ${clock()}`,true,'Follow live games');
   else setLive('idle','FF Zone is off.',true,'Follow live games');
 }
+// ---------- projections, players left, matchup win chance ----------
+const FPROJ='dt.sleeperProj';
+async function fanProjections(ids){
+  const key=`${FAN.season}|${FAN.week}|${FAN.league}`;
+  let c=null;try{c=JSON.parse(localStorage.getItem(FPROJ)||'null')}catch(e){}
+  if(c&&c.key===key&&Date.now()-c.t<3*3600*1000&&ids.every(id=>id==='0'||id in c.map))return c.map;
+  const pos=['QB','RB','WR','TE','K','DEF'].map(p=>'position%5B%5D='+p).join('&');
+  const r=await fetch(`https://api.sleeper.app/projections/nfl/${FAN.season}/${FAN.week}?season_type=${FAN.seasonType==='post'?'post':'regular'}&${pos}`);
+  if(!r.ok)throw new Error('projections '+r.status);
+  const all=await r.json(),want=new Set(ids),map={};
+  ids.forEach(id=>map[id]=null);
+  (all||[]).forEach(p=>{if(want.has(p.player_id))map[p.player_id]=p.stats||{}});
+  try{localStorage.setItem(FPROJ,JSON.stringify({key,t:Date.now(),map}))}catch(e){}
+  return map;
+}
+// Points from a stat line using the league's scoring settings (how Sleeper scores projections)
+function projPts(stats){if(!stats)return null;const sc=FAN.scoring||FAN_DEFAULT;let v=0;for(const k in sc){const x=stats[k];if(typeof x==='number')v+=x*sc[k]}return Math.round(v*100)/100}
+// Share of a team's game still to play, from the scoreboard: 1 before kickoff, 0 when final
+function leftShare(team){const g=gameFor(team);if(!g)return 0;if(g.state==='pre')return 1;if(g.state==='post')return 0;
+  const per=g.per||1,clk=g.clk??900;if(per>4)return 0.02;return Math.max(0.02,((4-per)*900+clk)/3600)}
+function playerOutlook(id,pts){const p=fp(id);if(!p)return {proj:null,exp:pts,sd:0,left:0,state:'none'};
+  const proj=FAN.proj?projPts(FAN.proj[id]):null, g=gameFor(p.t), left=leftShare(p.t);
+  const rem=proj!=null?Math.max(0,proj*left):0;
+  return {proj,exp:pts+rem,sd:0.5*rem+(left>0?1:0),left,state:g?g.state:'none'}}
+function normCdf(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function sideOutlook(side){let exp=0,varr=0,pre=0,live=0,done=0;
+  side.starters.forEach(id=>{if(!id||id==='0')return;const o=playerOutlook(id,+(side.pp[id]||0));exp+=o.exp;varr+=o.sd*o.sd;
+    if(o.state==='pre')pre++;else if(o.state==='in')live++;else done++});
+  return {exp,varr,pre,live,done}}
+function fanPace(id,pts){const o=playerOutlook(id,pts);if(o.proj==null||o.proj<=0||o.state==='pre'||o.state==='none')return null;
+  const played=1-o.left,expSoFar=o.proj*played;
+  if(pts>=Math.max(5,expSoFar*1.35)&&pts>=o.proj*0.6)return 'boom';
+  if(played>=0.5&&pts<expSoFar*0.5)return 'bust';return null}
 function fantasyCount(a,h){if(!FAN||!FAN.me)return 0;return FAN.me.starters.filter(id=>{const p=fp(id);return p&&(p.t===a||p.t===h)}).length}
 function gameFor(team){return (scoreList||[]).find(g=>g.a===team||g.h===team)}
 function renderFantasy(){
@@ -1687,6 +1752,20 @@ function renderFantasy(){
     const m=fanEl('div','fmatch');
     const sd=(t,cls,lead)=>{const d=fanEl('div','side'+(cls?' '+cls:'')+(lead?' lead':''));d.append(fanEl('b',null,t.pts.toFixed(2)),fanEl('span',null,t.name));return d};
     m.append(sd(me,'',me.pts>op.pts),fanEl('span','vs','vs'),sd(op,'r',op.pts>me.pts));b.appendChild(m);
+    const A=sideOutlook(me),O=sideOutlook(op),box=fanEl('div','fproj');
+    if(FAN.proj){
+      const r1=fanEl('div','row2');r1.append(fanEl('span',null,'Projected'),fanEl('b',null,`${A.exp.toFixed(1)} \u2013 ${O.exp.toFixed(1)}`));box.appendChild(r1);
+      const sdv=Math.sqrt(A.varr+O.varr), p=sdv<0.01?(A.exp>O.exp?1:A.exp<O.exp?0:0.5):normCdf((A.exp-O.exp)/sdv), pc=Math.round(p*100);
+      FAN.winPct=pc;
+      const w=fanEl('div','fwin');const bar=fanEl('div','bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',`Win chance: you ${pc}%, ${op.name} ${100-pc}%`);
+      const i1=document.createElement('i'),i2=document.createElement('i');i1.style.width=pc+'%';i2.style.width=(100-pc)+'%';bar.append(i1,i2);
+      const lab=fanEl('div','lab');const l1=fanEl('span');l1.append(fanEl('b',null,pc+'%'),' to win');const l2=fanEl('span',null,`${100-pc}%`);lab.append(l1,l2);
+      w.append(bar,lab);box.appendChild(w);
+    } else FAN.winPct=null;
+    const left=fanEl('div','fleft');
+    const lf=(t,o)=>{const d=fanEl('div');d.append(fanEl('span',null,t),fanEl('b',null,`${o.pre} left`),fanEl('span',null,`${o.live} playing \u00b7 ${o.done} done`));return d};
+    left.append(lf('You',A),lf(op.name,O));box.appendChild(left);
+    b.appendChild(box);
   } else b.appendChild(fanMsg(FAN.seasonType!=='regular'?'Fantasy season is over.':`${me.name}: no matchup this week${me.pts?`, ${me.pts.toFixed(2)} points`:''}. Teams knocked out of the playoffs have no game.`));
   // stats from plays already shown, to put next to players in this game
   const upto=G?Math.min(S.i,G.plays.length):0, seen=G?computePlayers(upto):[], gameTot=G?fanGameTotals(upto):{};
@@ -1705,7 +1784,11 @@ function renderFantasy(){
       const sl=fanEl('span','sub'+(live?' live':''),sub);nm.appendChild(sl);
       if(here){const st=line(p);if(st){const gt=gameTot[id];const s2=fanEl('span','sub',(G.live?'So far: ':'Shown so far: ')+st+(gt!=null?` \u00b7 about ${gt.toFixed(2)} pts`:''));nm.appendChild(s2)}}
       const pts=me.pp[id]??(op&&op.pp[id]);
-      li.append(fanEl('span','pos',slots?slots[k]:p.pos),nm,fanEl('span','pts',pts!=null?(+pts).toFixed(2):''));ul.appendChild(li)});
+      const pw=fanEl('span','ptsw');pw.appendChild(fanEl('span','pts',pts!=null?(+pts).toFixed(2):''));
+      const pr=FAN.proj?projPts(FAN.proj[id]):null;
+      if(pr!=null){const pl=fanEl('span','proj',`proj ${pr.toFixed(1)}`);pw.appendChild(pl)}
+      const pace=fanPace(id,+(pts||0));if(pace){const t=fanEl('span','pace '+pace,pace==='boom'?'Booming':'Busting');pw.appendChild(t)}
+      li.append(fanEl('span','pos',slots?slots[k]:p.pos),nm,pw);ul.appendChild(li)});
     return ul};
   const slots=FAN.rosterPos.filter(x=>x!=='BN'&&x!=='IR'&&x!=='TAXI').map(x=>x==='SUPER_FLEX'?'SFLX':x==='REC_FLEX'?'RFLX':x==='WRRB_FLEX'?'W/R':x);
   b.append(fanEl('div','fsec','Your starters'),list(me.starters,slots));
@@ -1729,7 +1812,7 @@ function renderFantasy(){
   const tg=fanEl('label','tog');const cb=document.createElement('input');cb.type='checkbox';cb.checked=fanToastsOn();
   cb.onchange=()=>{try{localStorage.setItem('dt.fanToasts',cb.checked?'on':'off')}catch(e){}if(!cb.checked)$('toasts').innerHTML=''};
   tg.append(cb,'Pop up an update when one of your players is in a play');b.appendChild(tg);
-  b.appendChild(fanEl('p','note',`Points are live from Sleeper (updated ${FAN.updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}), so during a replay they already count the whole game. Points per play are estimated from the play text with your league\u2019s scoring, so they can differ a little from Sleeper.`));
+  b.appendChild(fanEl('p','note',`Points are live from Sleeper (updated ${FAN.updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}), so during a replay they already count the whole game. Projections come from Sleeper; the win chance adds each starter\u2019s points so far to the projected points left in their game. Points per play are estimated from the play text with your league\u2019s scoring, so they can differ a little from Sleeper.`));
 }
 let scoreMem={}, scoreList=null, scoreTick=0;
 function renderScores(list){
@@ -1756,6 +1839,7 @@ function renderScores(list){
     li.appendChild(b);ul.appendChild(li);
   });
   nav.hidden=false;
+  if(FAN&&FAN.me){renderFantasy();renderZone()}
   if(FAN&&FAN.me&&direct&&!zoneSeen&&!zoneBusy)zoneRefresh();
 }
 // Keep the scores bar fresh (every 30s, or every 60s through Composio), and in auto mode jump to a game the moment it goes live
@@ -1831,6 +1915,19 @@ $('tabbar').addEventListener('keydown',e=>{const bs=[...document.querySelectorAl
 $('layoutPick').onchange=()=>{try{localStorage.setItem('dt.layout',$('layoutPick').value)}catch(e){}applyLayout()};
 $('setBtn').onclick=()=>{const o=document.documentElement.dataset.controls!=='open';document.documentElement.dataset.controls=o?'open':'';$('setBtn').setAttribute('aria-expanded',String(o))};
 mqNarrow.addEventListener('change',applyLayout);
+// ---- Add to Home Screen ----
+{
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let deferred=null;
+  if(!standalone&&!window.claude){
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').hidden=false;$('installBtn').hidden=false;$('installNote').textContent='Opens like an app, full screen.'});
+    if(ios){$('installBox').hidden=false;$('installNote').textContent='To install: tap Share, then Add to Home Screen.'}
+    $('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;$('installBtn').hidden=true;$('installNote').textContent=r&&r.outcome==='accepted'?'Installed. Open it from your home screen.':'You can install it later from here.'};
+    window.addEventListener('appinstalled',()=>{$('installBox').hidden=true});
+  }
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 applyLayout();
 $('zModeBtn').onclick=()=>setZoneMode(!zoneMode);
 $('zMore').onclick=()=>{zoneShow+=12;renderZone()};

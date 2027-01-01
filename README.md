@@ -14,6 +14,8 @@ A live NFL game page that follows real play-by-play as it happens.
 - **Fantasy pop-ups:** when one of your players is in a play, a card pops up with the play and its points. You can turn it off in the Fantasy card.
 - **Drive summaries:** the play by play is grouped into drives (for example "BAL · Touchdown · 6 plays, 74 yards, 2:55"). Finished drives fold up; tap one to see its plays. The drive in progress is counted only from plays already shown.
 - **Mobile layout:** Settings → Layout: Auto (mobile on phones), Desktop or Mobile. The mobile layout has a sticky scoreboard, a bottom tab bar (Game, Plays, Fantasy, Stats) and the game controls behind a Settings button.
+- **Matchup dashboard:** your projected final score, your chance to win the matchup, how many starters each side has left to play, and each starter's Sleeper projection, with Booming/Busting tags.
+- **Install as an app:** on Android or desktop Chrome, use Install app in Settings; on iPhone, tap Share → Add to Home Screen. It opens full screen like an app.
 - **Call the play:** before each snap, guess run, pass, punt or field goal, and keep score of how many you get right.
 
 Live data comes from ESPN's public play-by-play feed, read straight from the browser every 20 seconds. The page follows the current NFL week, and earlier weeks can be picked from the Week menu. A few recent finished games are saved in the page so it still works with no connection.

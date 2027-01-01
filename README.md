@@ -1,1 +1,15 @@
-# drive-tracker
+# Drive Tracker
+
+A live NFL game page that follows real play-by-play as it happens.
+
+- **Animated field:** each play is drawn on the field (runs, passes, kicks, returns, tackles).
+- **Catch Me Up:** join a game late, or step away for a few plays, and get a short recap of what you missed.
+- **Call the play:** before each snap, guess run, pass, punt or field goal, and score points on a leaderboard.
+
+Live data comes from ESPN's public play-by-play feed, read straight from the browser every 20 seconds. The page follows the current NFL week, and earlier weeks can be picked from the Week menu. A few recent finished games are saved in the page so it still works with no connection.
+
+Ball paths are drawn from each play's description (direction, depth and yards gained), not from player tracking data. Maya, Dev and Sam on the leaderboard are sample players.
+
+## Hosting
+
+`index.html` is the whole site. It is published with GitHub Pages from the `main` branch.
